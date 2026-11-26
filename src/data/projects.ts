@@ -41,6 +41,18 @@ export const projects: Project[] = [
 		demos: [{ label: 'Architecture', url: 'https://jagnyesh.github.io/researchflow/architecture.html' }],
 	},
 	{
+		name: 'omop-kumo-bench',
+		question:
+			'Does a graph neural network trained on raw OMOP tables predict clinical events better than a tuned model with hand-built features?',
+		summary:
+			'OMOP is the OHDSI common data model, which stores EHR data from any site in the same tables. In omop-kumo-bench, a question such as "will this patient visit the ED within 90 days?" is one YAML file. The harness runs two models on the same rows, labels and patient-level split. LightGBM gets about 260 hand-built features and 40 tuning trials. Kumo Engine, a graph neural network, trains on the linked OMOP tables with no feature code. The data is the 100,000-patient Synthea OMOP release, and everything runs on a 4-core CPU.',
+		result:
+			'No. AUROC is the chance that a model ranks a patient who had the outcome above one who did not. LightGBM scored 0.957 and Kumo 0.952 on 30-day readmission. The gap is small, but its 95% interval excludes zero. On ED visits within 90 days, the scores were 0.814 and 0.809, a tie within the interval. The readmission scores are inflated: 97.6% of readmissions come from 1,168 patients whom Synthea readmits every 21 to 30 days. Kumo needed no feature code, but it was not more accurate.',
+		finding: 'The tuned model with hand-built features matched or beat the graph neural network: AUROC 0.957 against 0.952 on readmission.',
+		language: 'Python',
+		repo: 'https://github.com/jagnyesh/omop-kumo-bench',
+	},
+	{
 		name: 'field-guide',
 		question: 'What did the coding agent do while you were not watching?',
 		summary:
