@@ -18,6 +18,7 @@ const result = variant === 'compact' ? project.finding : project.result;
 	<div class="head">
 		<Heading class="name">{linked ? <a href={`/projects/#${project.name}`}>{project.name}</a> : project.name}</Heading>
 		<p class="question">{project.question}</p>
+		{variant === 'detailed' && project.finding && <p class="finding">{project.finding}</p>}
 	</div>
 	<div class="body">
 		{variant === 'detailed' && <p>{project.summary}</p>}
@@ -47,9 +48,8 @@ const result = variant === 'compact' ? project.finding : project.result;
 	.name {
 		margin: 0 0 0.25rem;
 		color: var(--text);
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		font-weight: 500;
+		font-size: 0.9375rem;
+		font-weight: 600;
 	}
 	.name a {
 		color: inherit;
@@ -66,9 +66,13 @@ const result = variant === 'compact' ? project.finding : project.result;
 		inset: 0;
 		border-radius: inherit;
 	}
+	/* The links are tap targets, so each gets a 44px row of its own height. */
 	.meta a {
 		position: relative;
 		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 	.question {
 		margin: 0;
@@ -95,6 +99,34 @@ const result = variant === 'compact' ? project.finding : project.result;
 	}
 	.lead {
 		padding: 1.5rem;
+	}
+	/* The projects page is one list read top to bottom, so entries are separated by space and a rule, not boxed. */
+	.detailed {
+		padding: 2rem 0;
+		background: none;
+		border: 0;
+		border-top: 1px solid var(--border);
+		border-radius: 0;
+		scroll-margin-top: 1rem;
+	}
+	.detailed .question {
+		font-size: 1.375rem;
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+	.finding {
+		margin: 0.25rem 0 0;
+		color: var(--accent-strong);
+		font-weight: 500;
+	}
+	/* Keep body lines under 80 characters. */
+	.detailed .body p:not(.meta),
+	.detailed .finding {
+		max-width: 62ch;
+	}
+	.detailed .body p:not(.meta) {
+		font-size: 1rem;
 	}
 	@media (min-width: 48rem) {
 		.lead {

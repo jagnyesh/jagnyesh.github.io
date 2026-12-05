@@ -511,21 +511,6 @@ const data = {
 		});
 
 		reveal(last);
-
-		// Play once, the first time the person is on screen. On a phone the whole figure is taller than the screen, so
-		// waiting for half of it would never start. With reduced motion the final frame stays.
-		if (!reduceMotion.matches && 'IntersectionObserver' in window) {
-			render(0, 0);
-			const observer = new IntersectionObserver(
-				(entries) => {
-					if (!entries.some((e) => e.isIntersecting)) return;
-					observer.disconnect();
-					setTimeout(start, 600);
-				},
-				{ threshold: 0.6 },
-			);
-			observer.observe(q('.person'));
-		}
 	}
 </script>
 
@@ -563,7 +548,8 @@ const data = {
 	.label {
 		margin: 0;
 		color: var(--muted);
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
 		font-size: 0.75rem;
 	}
 	.count {
@@ -618,7 +604,8 @@ const data = {
 	.ruler text,
 	.marker text {
 		fill: var(--muted);
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
 		font-size: 8px;
 		dominant-baseline: middle;
 	}
@@ -769,9 +756,9 @@ const data = {
 	}
 	.vitals dd {
 		margin: 0;
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
+		font-family: var(--font-sans);
 		font-variant-numeric: tabular-nums;
+		font-size: 0.875rem;
 	}
 
 	/* The record */
@@ -858,9 +845,9 @@ const data = {
 		align-items: center;
 		gap: 0.5rem;
 		color: var(--muted);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-family: var(--font-sans);
 		font-variant-numeric: tabular-nums;
+		font-size: 0.75rem;
 	}
 	.when::before {
 		content: '';
@@ -878,7 +865,8 @@ const data = {
 	}
 	.value {
 		color: var(--muted);
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
 		font-size: 0.75rem;
 	}
 
@@ -954,7 +942,8 @@ const data = {
 		position: absolute;
 		transform: translateX(-50%);
 		color: var(--muted);
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
 		font-size: 0.6875rem;
 	}
 	input[type='range'] {

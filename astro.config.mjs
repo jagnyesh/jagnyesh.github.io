@@ -21,6 +21,15 @@ export default defineConfig({
 		},
 		{
 			provider: fontProviders.fontsource(),
+			name: 'IBM Plex Sans Condensed',
+			cssVariable: '--font-plex-condensed',
+			weights: [600],
+			styles: ['normal'],
+			subsets: ['latin'],
+			fallbacks: ['system-ui', 'sans-serif'],
+		},
+		{
+			provider: fontProviders.fontsource(),
 			name: 'IBM Plex Mono',
 			cssVariable: '--font-plex-mono',
 			weights: [400, 500],

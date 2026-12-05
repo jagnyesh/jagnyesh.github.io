@@ -20,6 +20,8 @@ export const projects: Project[] = [
 			'A medical-necessity denial is a claim the payer rejected because it judged the service not medically necessary. In rcm-ai, a knowledge graph built from public ICD-10-CM and Medicare coverage files makes the decision. A language model reads the clinical note for evidence and drafts the appeal. A deterministic checker fails any appeal that cites a code or policy the graph did not establish.',
 		result:
 			'Not on accuracy. On 20 synthetic cases, the LLM-only baseline scored 19/20. The graph scored 16/20 on evidence the model extracted, and 17/20 in a later run. It never upheld a denial that should have been appealed, and it sent every miss to a human. Every step behind an appealable verdict names a source row. The case labels still need human review.',
+		finding:
+			"Not on accuracy: the graph scored 16/20 against the LLM-only baseline's 19/20. It never upheld a denial that should have been appealed.",
 		language: 'Python',
 		repo: 'https://github.com/jagnyesh/rcm-ai',
 		demos: [
