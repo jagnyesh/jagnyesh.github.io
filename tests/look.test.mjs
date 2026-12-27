@@ -32,7 +32,7 @@ const css = sources
 	.join('\n')
 	.replace(/\/\*[\s\S]*?\*\//g, '');
 
-test('every project keeps its words and links on the projects page', () => {
+test('every word and link in the project data reaches the projects page', () => {
 	const html = page('projects');
 	const text = decode(html);
 	for (const p of projects) {
@@ -50,14 +50,14 @@ test('the home page gives each project its question, its finding and its links',
 	}
 });
 
-test('the résumé keeps every line', () => {
+test('every line in the résumé data reaches the résumé page', () => {
 	const text = decode(page('resume'));
 	assert.ok(text.includes(resume.summary));
 	for (const role of resume.experience) {
-		for (const words of [role.title, role.org, role.dates, ...role.bullets]) assert.ok(text.includes(words), words);
+		for (const words of [role.title, role.org, role.unit ?? '', role.location ?? '', role.dates, ...role.bullets]) assert.ok(text.includes(words), words);
 	}
-	for (const skill of resume.skills) assert.ok(text.includes(skill.items), skill.items);
-	for (const entry of resume.education) assert.ok(text.includes(entry.degree), entry.degree);
+	for (const skill of resume.skills) assert.ok(text.includes(skill.label) && text.includes(skill.items), skill.label);
+	for (const entry of resume.education) assert.ok(text.includes(`${entry.degree}, ${entry.school}`), entry.degree);
 	for (const cert of resume.certifications) assert.ok(text.includes(cert), cert);
 });
 
@@ -66,11 +66,14 @@ test('a drawn result only shows figures that the project states in words', () =>
 	assert.ok(drawn.length >= 3, 'three projects report a comparison in numbers');
 	for (const { name, result, measure } of drawn) {
 		for (const row of measure.rows) {
-			assert.ok(result.includes(row.text), `${name}: ${row.text}`);
+			// The figure follows its own label in the text, with no other figure in between.
+			const said = new RegExp(`\\b${row.label}\\b[^\\d]*(?<![\\d.])${row.text.replace('.', '\\.')}`, 'i');
+			assert.match(result, said, `${name}: ${row.label} ${row.text}`);
 			assert.equal(Number.parseFloat(row.text), row.value, `${name}: ${row.label}`);
 			assert.ok(row.value >= 0 && row.value <= measure.max);
 		}
-		assert.equal(measure.rows.filter((row) => row.tested).length, 1, `${name}: one row is the idea under test`);
+		assert.equal(measure.rows.filter((row) => row.tested).length, 1, `${name}: one row is the project's own result`);
+		if (/scores are inflated|labels still need/.test(result)) assert.ok(measure.note, `${name}: the drawing carries the caveat`);
 	}
 });
 
@@ -133,4 +136,10 @@ test('the figure opens with its condition marks on, as its legend says', () => {
 	const marks = [...page('').matchAll(/<g class="(site(?: [^"]*)?)"/g)].map((m) => m[1].split(' '));
 	assert.ok(marks.length > 0);
 	for (const names of marks) assert.ok(names.includes('on'), names.join(' '));
+});
+
+test('a hovered link always gets dark text on the marker', () => {
+	assert.match(css, /a:hover \{[^}]*background: var\(--mark\);[^}]*color: var\(--on-mark\);/);
+	// A plain color on links inside a class would outrank a:hover.
+	assert.doesNotMatch(css, /\.[\w-]+ a \{[^}]*[^-]color:/);
 });
