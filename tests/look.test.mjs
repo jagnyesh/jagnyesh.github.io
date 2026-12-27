@@ -119,16 +119,22 @@ const contrast = (a, b) => {
 	const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
 	return (hi + 0.05) / (lo + 0.05);
 };
-test('text stays readable in light and dark', () => {
+test('text stays readable on the white page', () => {
 	const sheet = readFileSync('src/styles/global.css', 'utf8');
-	const tokens = (block) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
-	const light = tokens(sheet.match(/:root \{([\s\S]*?)\n\}/)[1]);
-	const dark = { ...light, ...tokens(sheet.match(/prefers-color-scheme: dark\) \{\s*:root \{([\s\S]*?)\}/)[1]) };
-	for (const [name, t] of Object.entries({ light, dark })) {
-		for (const ink of ['text', 'secondary', 'muted']) {
-			assert.ok(contrast(t[ink], t.bg) >= 4.5, `${name}: ${ink} on bg is ${contrast(t[ink], t.bg).toFixed(2)}`);
-		}
-		assert.ok(contrast(t['on-mark'], t.mark) >= 7, `${name}: text on the mark color`);
+	const block = sheet.match(/:root \{([\s\S]*?)\n\}/)[1];
+	const t = Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
+	for (const ink of ['text', 'secondary', 'muted']) {
+		assert.ok(contrast(t[ink], t.bg) >= 4.5, `${ink} on bg is ${contrast(t[ink], t.bg).toFixed(2)}`);
+	}
+	assert.ok(contrast(t['on-mark'], t.mark) >= 7, 'text on the mark color');
+});
+
+test('the site is white day and night', () => {
+	assert.match(css, /color-scheme: only light;/);
+	assert.doesNotMatch(css, /prefers-color-scheme|--shiki-dark/);
+	assert.doesNotMatch(readFileSync('astro.config.mjs', 'utf8'), /github-dark/);
+	for (const file of [...files('dist', '.css'), ...files('dist', '.html'), ...files('dist', '.svg')]) {
+		assert.doesNotMatch(readFileSync(file, 'utf8'), /prefers-color-scheme/, file);
 	}
 });
 
