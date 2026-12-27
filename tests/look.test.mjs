@@ -61,20 +61,18 @@ test('every line in the résumé data reaches the résumé page', () => {
 	for (const cert of resume.certifications) assert.ok(text.includes(cert), cert);
 });
 
-test('a drawn result only shows figures that the project states in words', () => {
-	const drawn = projects.filter((p) => p.measure);
-	assert.ok(drawn.length >= 3, 'three projects report a comparison in numbers');
-	for (const { name, result, measure } of drawn) {
-		for (const row of measure.rows) {
-			// The figure follows its own label in the text, with no other figure in between.
-			const said = new RegExp(`\\b${row.label}\\b[^\\d]*(?<![\\d.])${row.text.replace('.', '\\.')}`, 'i');
-			assert.match(result, said, `${name}: ${row.label} ${row.text}`);
-			assert.equal(Number.parseFloat(row.text), row.value, `${name}: ${row.label}`);
-			assert.ok(row.value >= 0 && row.value <= measure.max);
-		}
-		assert.equal(measure.rows.filter((row) => row.tested).length, 1, `${name}: one row is the project's own result`);
-		if (/scores are inflated|labels still need/.test(result)) assert.ok(measure.note, `${name}: the drawing carries the caveat`);
+test('projects say what happened in words, not in scores from synthetic data', () => {
+	for (const p of projects) {
+		for (const words of [p.finding, p.result]) assert.doesNotMatch(words, /\d+\/\d+|\d+(\.\d+)?%|\b0\.\d{2,}|AUROC/, `${p.name}: ${words}`);
+		assert.ok(!p.result.includes(p.finding), `${p.name}: the result adds to the finding`);
 	}
+	for (const name of ['', 'projects']) assert.doesNotMatch(page(name), /class="bar/, 'result bars');
+});
+
+test('the About page leaves the work history to the résumé', () => {
+	const text = decode(page('about'));
+	for (const role of resume.experience) assert.ok(!text.includes(role.org.split('/')[0]) || role.org === 'CDC', role.org);
+	assert.ok(page('about').includes('href="/resume/"'));
 });
 
 test('no decoration that carries no information', () => {
@@ -127,6 +125,7 @@ test('text stays readable on the white page', () => {
 		assert.ok(contrast(t[ink], t.bg) >= 4.5, `${ink} on bg is ${contrast(t[ink], t.bg).toFixed(2)}`);
 	}
 	assert.ok(contrast(t['on-mark'], t.mark) >= 7, 'text on the mark color');
+	assert.ok(contrast(t['alert-mark'], t.mark) >= 3, 'a condition on the mark color');
 });
 
 test('the site is white day and night', () => {
