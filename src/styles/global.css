@@ -30,23 +30,8 @@
 	--radius-sm: 2px;
 	--ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-	color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #000000;
-		--text: #ffffff;
-		--secondary: #cfcfcf;
-		--muted: #a0a0a0;
-		--alert-mark: #ff5a6e;
-
-		--field-1: #63c5c5;
-		--field-2: #e0a64d;
-		--field-3: #86a9ec;
-		--field-4: #e58aa0;
-		--field-alpha: 22%;
-	}
+	/* White day and night. `only` also stops a browser from darkening the page by itself. */
+	color-scheme: only light;
 }
 
 *,
@@ -166,21 +151,6 @@ pre {
 	border: 1px solid var(--border);
 	overflow-x: auto;
 	line-height: 1.5;
-}
-
-/* Shiki writes both themes as CSS variables; pick the one that matches the color scheme. */
-.astro-code,
-.astro-code span {
-	background-color: var(--shiki-light-bg) !important;
-	color: var(--shiki-light) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-	.astro-code,
-	.astro-code span {
-		background-color: var(--shiki-dark-bg) !important;
-		color: var(--shiki-dark) !important;
-	}
 }
 
 blockquote {
@@ -314,10 +284,9 @@ main.narrow > .prose {
 	}
 }
 
-/* Print in the light palette whatever the screen uses: dark-mode text on white paper prints as faint gray. */
+/* Paper gets darker grays, which print clearly. */
 @media print {
 	:root {
-		color-scheme: light;
 		--bg: #fff;
 		--text: #000;
 		--secondary: #333;
