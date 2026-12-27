@@ -29,20 +29,28 @@ draft: true
 The post body, in Markdown.
 ```
 
-Set `featured: true` to put the post in the **Start here** grid on the home page. Set `draft: false` when the post is ready. The **Posts** link in the header and the post sections on the home page appear once at least one post is published.
+Set `featured: true` to put the post in the **Start here** list on the home page. Set `draft: false` when the post is ready. The **Posts** link in the header and the post sections on the home page appear once at least one post is published.
 
 ## Edit the other pages
 
-- `src/data/projects.ts` holds the project cards on the home page and the projects page.
+- `src/data/projects.ts` holds the projects on the home page and the projects page.
 - `src/data/resume.ts` holds the résumé. It is transcribed from the résumé document, without the phone number. Change both when either one changes.
 - `src/consts.ts` holds the site title, the description, and the contact links.
 
 ## Checks
 
-The deploy workflow runs these on every push and pull request. A failure stops the deploy.
+The deploy workflow runs the first three on every push and pull request. A failure stops the deploy. Run `npm test` yourself after a build.
 
 | Command | What it checks |
 |---|---|
 | `npm run check` | Types in `.astro` and `.ts` files, and post front matter against the schema in `src/content.config.ts` |
 | `npm run build` | Builds the site into `dist/` |
 | `npm run check:links` | Fails when a built page links to a local path that the build did not produce. It does not fetch external links. |
+| `npm test` | That the pages still carry every project and résumé line, that each drawn figure matches the text, and the rules of the look below |
+
+## The look
+
+- **Color:** black, white and one yellow. Yellow marks evidence: the patient drawn from her record, the entry on show, and the idea a project tested. Red marks a condition in the patient's record and nothing else.
+- **Type:** [Anek Latin](https://github.com/EkType/Anek), by Ek Type in Mumbai, under the SIL Open Font License in `src/assets/fonts/OFL.txt`. Code and FHIR JSON use IBM Plex Mono.
+- **Layout:** one row, `.split` in `src/styles/global.css`, with what a thing is on the left and what there is to say about it on the right.
+- **Results in numbers:** `measure` in `src/data/projects.ts` draws a comparison as bars from zero. The yellow bar is the idea under test. Every figure must also appear in the project's `result`.

@@ -8,24 +8,23 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	site: 'https://jagnyesh.github.io',
 	integrations: [mdx(), sitemap()],
-	// Downloaded at build time and served from this site, so pages make no third-party font requests.
+	// Every font is served from this site, so pages make no third-party font requests.
 	fonts: [
 		{
-			provider: fontProviders.fontsource(),
-			name: 'IBM Plex Sans',
-			cssVariable: '--font-plex-sans',
-			weights: [400, 500, 600],
-			styles: ['normal'],
-			subsets: ['latin'],
-			fallbacks: ['system-ui', 'sans-serif'],
-		},
-		{
-			provider: fontProviders.fontsource(),
-			name: 'IBM Plex Sans Condensed',
-			cssVariable: '--font-plex-condensed',
-			weights: [600],
-			styles: ['normal'],
-			subsets: ['latin'],
+			// Anek Latin, by Ek Type in Mumbai. The file is cut down to Latin letters, weights 400 to 800 and widths 75 to 100.
+			provider: fontProviders.local(),
+			name: 'Anek Latin',
+			cssVariable: '--font-anek',
+			options: {
+				variants: [
+					{
+						src: ['./src/assets/fonts/anek-latin.woff2'],
+						weight: '400 800',
+						style: 'normal',
+						stretch: '75% 100%',
+					},
+				],
+			},
 			fallbacks: ['system-ui', 'sans-serif'],
 		},
 		{

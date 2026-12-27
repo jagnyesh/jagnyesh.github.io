@@ -24,11 +24,13 @@ export const yOf = (cm: number) => GROUND - cm * S;
 // above it, so no empty headroom pushes the figure down.
 export const RULER_TOP = 180;
 export const VIEW_TOP = 44;
+// The ground line starts here, and so does the view box.
+export const VIEW_LEFT = CX - 44;
 export const RULER_LABELS = [50, 100, 150, RULER_TOP];
 /** True when the height label at the top of the head would sit on this ruler number. */
 export const covers = (cm: number, top: number) => Math.abs(yOf(cm) - top) < 9;
-/** Width of the height label's box. The label is 8px IBM Plex Mono, whose characters are 0.6em wide. */
-export const labelWidth = (text: string) => Math.round(text.length * 4.8 + 7);
+/** Width of the height label's box. The label is 9px Anek Latin, whose characters average 0.45em. */
+export const labelWidth = (text: string) => Math.round(text.length * 4.1 + 7);
 
 export function table(t: number, points: Table) {
 	if (t <= points[0][0]) return points[0][1];

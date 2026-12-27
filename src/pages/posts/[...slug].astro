@@ -37,13 +37,16 @@ const { Content } = await render(post);
 		</header>
 		<Content />
 	</article>
-	<hr />
-	<p class="muted">
-		<a href="/posts/">More posts</a> · <a href="/rss.xml">RSS</a>
+	<p class="meta more">
+		<a href="/posts/">More posts</a>
+		<a href="/rss.xml">RSS</a>
 	</p>
 </Base>
 <style>
 	header {
 		margin-bottom: 2rem;
+	}
+	.more {
+		margin-top: 3rem;
 	}
 </style>

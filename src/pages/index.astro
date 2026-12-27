@@ -10,37 +10,34 @@ import { getPublishedPosts } from '../lib/posts';
 const posts = await getPublishedPosts();
 const featured = posts.filter((post) => post.data.featured).slice(0, 6);
 const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
-const [leadProject, ...otherProjects] = projects;
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<section class="hero">
-		<div class="hero-text">
-			<h1>I map clinical data to FHIR and OMOP, and check AI output against those standards</h1>
-			<div class="intro">
-				<p class="lede">
-					I'm Jagnyesh Patra, and I work at Tufts Medicine. Since 2019 I've worked on healthcare data at providers, a
-					payer and its pharmacy benefit manager, and the CDC. I started in product roles, and now I write the code and
-					the evaluations too.
-				</p>
-				<p class="proof">
-					At Optum I set the HL7 v2-to-FHIR mapping standards that eight business units adopted. I also led development
-					of Patient Access APIs certified for USCDI v1.
-				</p>
-				<p class="actions">
-					<a class="button" href="/projects/">What each project found</a>
-					<a href="/resume/">Résumé</a>
-				</p>
-			</div>
+	<h1>I map clinical data to FHIR and OMOP, and check AI output against those standards</h1>
+	<div class="intro">
+		<p class="lede">
+			I'm Jagnyesh Patra, and I work at Tufts Medicine. Since 2019 I've worked on healthcare data at providers, a payer
+			and its pharmacy benefit manager, and the CDC. I started in product roles, and now I write the code and the
+			evaluations too.
+		</p>
+		<div>
+			<p class="proof">
+				At Optum I set the HL7 v2-to-FHIR mapping standards that eight business units adopted. I also led development of
+				Patient Access APIs certified for USCDI v1.
+			</p>
+			<p class="actions">
+				<a class="button" href="/projects/">What each project found</a>
+				<a href="/resume/">Résumé</a>
+			</p>
 		</div>
-		<LifeFigure />
-	</section>
+	</div>
+	<LifeFigure />
 
 	{
 		featured.length > 0 && (
 			<section aria-labelledby="start-here">
 				<h2 id="start-here">Start here</h2>
-				<ul class="card-grid">
+				<ul class="plain-list">
 					{featured.map((post) => (
 						<PostCard post={post} />
 					))}
@@ -51,9 +48,8 @@ const [leadProject, ...otherProjects] = projects;
 
 	<section aria-labelledby="projects">
 		<h2 id="projects">Projects</h2>
-		<ul class="projects">
-			<ProjectCard project={leadProject} variant="lead" />
-			{otherProjects.map((project) => <ProjectCard project={project} />)}
+		<ul class="plain-list">
+			{projects.map((project) => <ProjectCard project={project} />)}
 		</ul>
 	</section>
 
@@ -61,114 +57,69 @@ const [leadProject, ...otherProjects] = projects;
 		recent.length > 0 && (
 			<section aria-labelledby="recent">
 				<h2 id="recent">Recent posts</h2>
-				<ul class="card-grid">
+				<ul class="plain-list">
 					{recent.map((post) => (
 						<PostCard post={post} />
 					))}
 				</ul>
-				<p class="more">
-					<a href="/posts/">All posts</a> · <a href="/rss.xml">RSS</a>
+				<p class="meta more">
+					<a href="/posts/">All posts</a>
+					<a href="/rss.xml">RSS</a>
 				</p>
 			</section>
 		)
 	}
 </Base>
 <style>
-	.hero {
-		display: grid;
-		gap: 3rem;
-		align-items: center;
-		padding: 2rem 0 1rem;
-	}
 	h1 {
-		font-size: clamp(2rem, 1.25rem + 2.4vw, 2.75rem);
-		line-height: 1.05;
-		letter-spacing: -0.03em;
-		margin-bottom: 1.25rem;
+		margin: 0.5rem 0 1.5rem;
+	}
+	.intro {
+		display: grid;
+		gap: 1rem 4rem;
+		margin-bottom: 2rem;
 	}
 	.lede {
-		max-width: 36rem;
-		margin-bottom: 0.75rem;
+		margin: 0;
 	}
-	/* The proof line is the one claim a recruiter checks, so it reads in the main text color, not as a caption. */
 	.proof {
-		max-width: 36rem;
-		margin-bottom: 2rem;
-		font-weight: 500;
+		margin-bottom: 1.25rem;
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 1rem 1.5rem;
+		gap: 0.75rem 1.5rem;
 		margin: 0;
 	}
 	.button {
 		display: inline-flex;
 		align-items: center;
-		height: 2.75rem;
-		padding: 0 1.25rem;
-		background: var(--text);
-		color: var(--bg);
-		border-radius: 10px;
-		font-weight: 500;
+		min-height: 2.75rem;
+		padding: 0 1.125rem;
+		background: var(--mark);
+		color: var(--on-mark);
+		border-radius: var(--radius);
+		font-weight: 700;
 		text-decoration: none;
-		transition:
-			background-color 150ms var(--ease),
-			transform 150ms var(--ease);
 	}
 	.button:hover {
-		background: var(--accent-strong);
+		background: var(--text);
 		color: var(--bg);
 	}
-	.button:active {
-		transform: scale(0.98);
+	section {
+		margin-top: 5rem;
 	}
-	.projects {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1rem;
-		list-style: none;
-		margin: 1rem 0 0;
-		padding: 0;
+	section > h2 {
+		margin: 0 0 2rem;
+		font-size: 2.5rem;
 	}
 	.more {
-		margin-top: 1rem;
-		font-size: 0.9375rem;
+		margin-top: 1.5rem;
 	}
-	@media (min-width: 48rem) {
-		.projects {
-			/* Four cards sit under the lead card, so two columns fill both rows. */
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.projects > :global(.lead) {
-			grid-column: 1 / -1;
-		}
-	}
-	/* The headline and the introduction share one band, so the figure under them stays in the first screen. The
-	   introduction's three parts join the grid, which puts the proof line under the headline, where the column has
-	   room for it, and the links under the introduction. */
-	@media (min-width: 64rem) {
-		.hero {
-			gap: 2rem;
-			padding: 1rem 0 2rem;
-		}
-		.hero-text {
-			display: grid;
-			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-			align-items: end;
-			gap: 1rem 4rem;
-		}
+	@media (min-width: 52rem) {
 		.intro {
-			display: contents;
-		}
-		h1,
-		.lede,
-		.proof {
-			margin-bottom: 0;
-		}
-		.proof {
-			max-width: none;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		}
 	}
 </style>

@@ -1,10 +1,20 @@
+/** A comparison the project reports, drawn as bars. Each figure must also appear in `result`, in the same form. */
+export interface Measure {
+	what: string;
+	// The top of the scale. Bars start at zero.
+	max: number;
+	rows: { label: string; value: number; text: string; tested?: boolean }[];
+	note?: string;
+}
+
 export interface Project {
 	name: string;
 	question: string;
 	summary: string;
 	result: string;
-	// One line of the result for the small home cards. The lead card shows the whole result.
-	finding?: string;
+	// The result in a line or two. Both pages open the answer with it.
+	finding: string;
+	measure?: Measure;
 	language: string;
 	repo: string;
 	// Links beside Code on the card, in this order.
@@ -22,6 +32,15 @@ export const projects: Project[] = [
 			'Not on accuracy. On 20 synthetic cases, the LLM-only baseline scored 19/20. The graph scored 16/20 on evidence the model extracted, and 17/20 in a later run. It never upheld a denial that should have been appealed, and it sent every miss to a human. Every step behind an appealable verdict names a source row. The case labels still need human review.',
 		finding:
 			"Not on accuracy: the graph scored 16/20 against the LLM-only baseline's 19/20. It never upheld a denial that should have been appealed.",
+		measure: {
+			what: 'Score on 20 synthetic cases',
+			max: 20,
+			rows: [
+				{ label: 'LLM-only baseline', value: 19, text: '19/20' },
+				{ label: 'Graph', value: 16, text: '16/20', tested: true },
+			],
+			note: 'The case labels still need human review.',
+		},
 		language: 'Python',
 		repo: 'https://github.com/jagnyesh/rcm-ai',
 		demos: [
@@ -38,6 +57,14 @@ export const projects: Project[] = [
 		result:
 			'On proof-of-concept runs against synthetic data, a request took 4–8 hours, and no SQL query ran until an informatician approved it. I have not measured turnaround on real requests. I projected a 73% cut in LLM cost, and the measured cut was 0%. I traced the gap to three bugs. One was in langchain-anthropic, which dropped the prompt-caching setting from plain-string system messages and raised no error.',
 		finding: 'I projected a 73% cut in LLM cost, and the measured cut was 0%. I traced the gap to three bugs.',
+		measure: {
+			what: 'Cut in LLM cost',
+			max: 100,
+			rows: [
+				{ label: 'Projected', value: 73, text: '73%' },
+				{ label: 'Measured', value: 0, text: '0%', tested: true },
+			],
+		},
 		language: 'Python',
 		repo: 'https://github.com/jagnyesh/researchflow',
 		demos: [{ label: 'Architecture', url: 'https://jagnyesh.github.io/researchflow/architecture.html' }],
@@ -51,6 +78,14 @@ export const projects: Project[] = [
 		result:
 			'No. AUROC is the chance that a model ranks a patient who had the outcome above one who did not. LightGBM scored 0.957 and Kumo 0.952 on 30-day readmission. The gap is small, but its 95% interval excludes zero. On ED visits within 90 days, the scores were 0.814 and 0.809, a tie within the interval. The readmission scores are inflated: 97.6% of readmissions come from 1,168 patients whom Synthea readmits every 21 to 30 days. Kumo needed no feature code, but it was not more accurate.',
 		finding: 'The tuned model with hand-built features matched or beat the graph neural network: AUROC 0.957 against 0.952 on readmission.',
+		measure: {
+			what: 'AUROC on 30-day readmission, synthetic patients',
+			max: 1,
+			rows: [
+				{ label: 'LightGBM', value: 0.957, text: '0.957' },
+				{ label: 'Kumo', value: 0.952, text: '0.952', tested: true },
+			],
+		},
 		language: 'Python',
 		repo: 'https://github.com/jagnyesh/omop-kumo-bench',
 	},

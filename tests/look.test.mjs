@@ -128,3 +128,9 @@ test('text stays readable in light and dark', () => {
 		assert.ok(contrast(t['on-mark'], t.mark) >= 7, `${name}: text on the mark color`);
 	}
 });
+
+test('the figure opens with its condition marks on, as its legend says', () => {
+	const marks = [...page('').matchAll(/<g class="(site(?: [^"]*)?)"/g)].map((m) => m[1].split(' '));
+	assert.ok(marks.length > 0);
+	for (const names of marks) assert.ok(names.includes('on'), names.join(' '));
+});
