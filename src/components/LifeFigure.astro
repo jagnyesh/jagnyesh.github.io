@@ -799,6 +799,7 @@ const data = {
 		gap: 0.375rem;
 	}
 	.key {
+		flex: none;
 		width: 0.625rem;
 		height: 0.625rem;
 		border-radius: 50%;
@@ -837,6 +838,7 @@ const data = {
 	}
 	/* Inside the edge, because the list clips on phones. */
 	.history button:focus-visible {
+		outline-color: currentColor;
 		outline-offset: -2px;
 	}
 	.history button:hover {
