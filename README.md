@@ -46,11 +46,11 @@ The deploy workflow runs the first three on every push and pull request. A failu
 | `npm run check` | Types in `.astro` and `.ts` files, and post front matter against the schema in `src/content.config.ts` |
 | `npm run build` | Builds the site into `dist/` |
 | `npm run check:links` | Fails when a built page links to a local path that the build did not produce. It does not fetch external links. |
-| `npm test` | That the pages still carry every project and résumé line, that each drawn figure matches the text, and the rules of the look below |
+| `npm test` | That the pages still carry every project and résumé line, and the rules of the look below |
 
 ## The look
 
-- **Color:** black, white and one yellow, the same day and night. There is no dark mode. Yellow marks evidence: the patient drawn from her record, the entry on show, and a project's own result. Red marks a condition in the patient's record and nothing else.
+- **Color:** the light blue and the red of Chicago's flag, with a dark blue ink on white. It is the same day and night; there is no dark mode. The blue marks the patient and the entry on show. The red marks a condition in the patient's record and nothing else.
 - **Type:** [Anek Latin](https://github.com/EkType/Anek), by Ek Type in Mumbai, under the SIL Open Font License in `src/assets/fonts/OFL.txt`. Code and FHIR JSON use IBM Plex Mono.
 - **Layout:** one row, `.split` in `src/styles/global.css`, with what a thing is on the left and what there is to say about it on the right.
-- **Results in numbers:** `measure` in `src/data/projects.ts` draws a comparison as bars from zero. The yellow bar is the project's own result, and black is what it was held against. Every figure must also appear in the project's `result`.
+- **Results:** in words. The projects are prototypes on synthetic data, so the site gives no scores for them.

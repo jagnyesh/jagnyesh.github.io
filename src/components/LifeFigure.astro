@@ -649,7 +649,7 @@ const data = {
 		outline-offset: 4px;
 	}
 
-	/* The person stands on a yellow field, so everything on it has its own inks. */
+	/* The person stands on a blue field, so everything on it has its own inks. */
 	.body {
 		display: grid;
 		gap: 1.5rem 2rem;
@@ -661,8 +661,7 @@ const data = {
 		min-width: 0;
 	}
 	.person {
-		--ink: #000000;
-		--field-red: #b80d28;
+		--ink: var(--on-mark);
 		display: grid;
 		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 		align-items: end;
@@ -698,7 +697,7 @@ const data = {
 	.dots circle.on {
 		opacity: 1;
 	}
-	/* Each material gets one tone, cut out of the field by a yellow edge. */
+	/* Each material gets one tone, cut out of the field by an edge in the field's color. */
 	.skin,
 	.cloth,
 	.leg,
@@ -709,13 +708,13 @@ const data = {
 		paint-order: stroke;
 	}
 	.skin {
-		fill: #a87f00;
+		fill: var(--figure);
 	}
 	.cloth {
 		fill: #ffffff;
 	}
 	.leg {
-		fill: color-mix(in srgb, var(--ink) var(--trousers, 0%), #a87f00);
+		fill: color-mix(in srgb, var(--ink) var(--trousers, 0%), var(--figure));
 	}
 	.shoe {
 		fill: var(--ink);
@@ -756,13 +755,13 @@ const data = {
 		visibility: visible;
 	}
 	.spot {
-		fill: var(--field-red);
+		fill: var(--alert-mark);
 		stroke: var(--mark);
 		stroke-width: 0.8;
 	}
 	.resolved .spot {
 		fill: #ffffff;
-		stroke: var(--field-red);
+		stroke: var(--alert-mark);
 		stroke-width: 1.2;
 	}
 
@@ -803,11 +802,11 @@ const data = {
 		width: 0.625rem;
 		height: 0.625rem;
 		border-radius: 50%;
-		background: var(--field-red);
+		background: var(--alert-mark);
 	}
 	.key.resolved {
 		background: #ffffff;
-		box-shadow: inset 0 0 0 2px var(--field-red);
+		box-shadow: inset 0 0 0 2px var(--alert-mark);
 	}
 
 	/* The entries. The one on show gets the marker pen, and so does its code in the record. */
@@ -868,9 +867,6 @@ const data = {
 	.condition.resolved .what::after {
 		background: none;
 		box-shadow: inset 0 0 0 2px var(--alert-mark);
-	}
-	.condition [aria-current] .what::after {
-		background: #b80d28;
 	}
 
 	/* The record */
@@ -971,7 +967,7 @@ const data = {
 			height: 25.5rem;
 			overflow: visible;
 		}
-		/* The yellow field is as tall as what stands beside it, and she stands at the foot of it. */
+		/* The blue field is as tall as what stands beside it, and she stands at the foot of it. */
 		.person {
 			align-content: end;
 		}

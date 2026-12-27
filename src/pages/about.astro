@@ -1,38 +1,6 @@
 ---
 import { GITHUB_URL, LINKEDIN_URL } from '../consts';
 import Base from '../layouts/Base.astro';
-
-// One entry per place keeps the page scannable; the résumé holds the full history.
-const work = [
-	{
-		dates: '2026–present',
-		org: 'Tufts Clinical and Translational Science Institute',
-		what: [
-			'I evaluate AI tools for development and data discovery. I also built a self-paced trainer that takes SQL analysts through OMOP data.',
-			'OMOP is the common data model that research networks use to put EHR data from different hospitals into the same tables and codes.',
-		],
-	},
-	{
-		dates: '2023–2025',
-		org: 'University of Illinois Chicago',
-		what: ['I designed an OMOP data layer that put data from several EHR systems into one standard representation.'],
-	},
-	{
-		dates: '2022',
-		org: 'CDC',
-		// COVID‑19 uses a non-breaking hyphen (U+2011) so the name never splits across two lines.
-		what: [
-			'I worked on federal and state data interoperability during COVID‑19 and contributed to USCDI data element proposals.',
-		],
-	},
-	{
-		dates: '2020–2023',
-		org: 'Optum',
-		what: [
-			'I set the mapping standards for turning HL7 v2 messages into FHIR resources, and eight business units adopted them. I also led development of Patient Access APIs certified for USCDI v1.',
-		],
-	},
-];
 ---
 
 <Base
@@ -71,24 +39,6 @@ const work = [
 			</div>
 		</section>
 		<section class="split">
-			<h2>Where I've worked</h2>
-			<div>
-				<ul class="work plain-list">
-					{
-						work.map((place) => (
-							<li>
-								<p class="org">{place.org}</p>
-								<p class="meta">{place.dates}</p>
-								{place.what.map((sentence) => (
-									<p class="what">{sentence}</p>
-								))}
-							</li>
-						))
-					}
-				</ul>
-			</div>
-		</section>
-		<section class="split">
 			<h2>From product roles to writing the code</h2>
 			<div>
 				<p>
@@ -115,30 +65,20 @@ const work = [
 		max-width: var(--narrow);
 		margin-bottom: 4rem;
 	}
-	.principles,
-	.work {
+	.principles {
 		display: grid;
 		gap: 1.75rem;
 	}
 	.principle,
-	.evidence,
-	.work p {
+	.evidence {
 		margin: 0;
 	}
-	.principle,
-	.org {
+	.principle {
 		font-size: 1.25rem;
 		font-weight: 600;
 		line-height: 1.35;
 	}
-	.evidence,
-	.what {
+	.evidence {
 		color: var(--secondary);
-	}
-	.what {
-		margin-top: 0.25rem;
-	}
-	.what + .what {
-		margin-top: 0.5rem;
 	}
 </style>

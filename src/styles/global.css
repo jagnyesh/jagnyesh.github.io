@@ -1,13 +1,15 @@
 :root {
-	/* Black, white and one yellow. The yellow marks evidence: the patient drawn from her record, the entry on show, the
-	   result a project measured. Red marks one thing, a condition in the patient's record. */
+	/* The blue and the red of Chicago's flag, with a dark blue ink on white. The blue marks the patient and the entry on
+	   show. The red marks one thing, a condition in the patient's record. */
 	--bg: #ffffff;
-	--text: #000000;
-	--secondary: #3d3d3d;
-	--muted: #666666;
-	--mark: #ffcf0d;
-	--on-mark: #000000;
-	--alert-mark: #c4122f;
+	--text: #0b2239;
+	--secondary: #34495e;
+	--muted: #5a6b7d;
+	--mark: #b3ddf2;
+	--on-mark: #0b2239;
+	--alert-mark: #c8102e;
+	/* The person's skin, in a deeper tone of the field she stands on. */
+	--figure: #6f9fbc;
 	--surface: var(--bg);
 	--raised: color-mix(in srgb, var(--text) 6%, transparent);
 	--border: color-mix(in srgb, var(--text) 25%, transparent);
