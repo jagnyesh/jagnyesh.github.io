@@ -1,13 +1,15 @@
 ---
-// Draws the comparison a project reports in words. The yellow bar is the idea the project tested, and the black bar is
+// Draws the comparison a project reports in words. The yellow bar is the project's own result, and the black bar is
 // what it was held against. Every bar starts at zero, so a close result looks close.
 import type { Measure } from '../data/projects';
 
 interface Props {
 	measure: Measure;
+	// Off where the full result, with the same caveat, stands beside the drawing.
+	note?: boolean;
 }
 
-const { measure } = Astro.props;
+const { measure, note = true } = Astro.props;
 ---
 
 <figure>
@@ -25,7 +27,7 @@ const { measure } = Astro.props;
 			))
 		}
 	</ul>
-	{measure.note && <p>{measure.note}</p>}
+	{note && measure.note && <p>{measure.note}</p>}
 </figure>
 <style>
 	figure {

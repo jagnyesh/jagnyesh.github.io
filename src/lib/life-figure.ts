@@ -77,7 +77,6 @@ export interface Shape {
 	legR: Rect;
 	shoeL: Ellipse;
 	shoeR: Ellipse;
-	shadow: Ellipse;
 	swaddle: Rect;
 	fold: string;
 	/** 1 while the newborn is swaddled, fading to 0 as the toddler stands. */
@@ -175,7 +174,6 @@ export function figure(age: number, cm: number, bmi: number | null): Shape {
 	const fold = `M${n(CX - swW / 2)} ${n(swY + swH * 0.52)}Q${n(CX)} ${n(swY + swH * 0.36)} ${n(CX + swW / 2)} ${n(swY + swH * 0.24)}`;
 
 	const infant = clamp((1.15 - age) / 0.25, 0, 1);
-	const spread = Math.max(sw * 1.25, infant * swW * 0.6);
 
 	return {
 		top,
@@ -191,7 +189,6 @@ export function figure(age: number, cm: number, bmi: number | null): Shape {
 		legR,
 		shoeL: shoe(-1),
 		shoeR: shoe(1),
-		shadow: { cx: CX, cy: GROUND, rx: n(spread), ry: 2.2 },
 		swaddle,
 		fold,
 		infant,

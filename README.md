@@ -50,7 +50,7 @@ The deploy workflow runs the first three on every push and pull request. A failu
 
 ## The look
 
-- **Color:** black, white and one yellow. Yellow marks evidence: the patient drawn from her record, the entry on show, and the idea a project tested. Red marks a condition in the patient's record and nothing else.
+- **Color:** black, white and one yellow. Yellow marks evidence: the patient drawn from her record, the entry on show, and a project's own result. Red marks a condition in the patient's record and nothing else.
 - **Type:** [Anek Latin](https://github.com/EkType/Anek), by Ek Type in Mumbai, under the SIL Open Font License in `src/assets/fonts/OFL.txt`. Code and FHIR JSON use IBM Plex Mono.
 - **Layout:** one row, `.split` in `src/styles/global.css`, with what a thing is on the left and what there is to say about it on the right.
-- **Results in numbers:** `measure` in `src/data/projects.ts` draws a comparison as bars from zero. The yellow bar is the idea under test. Every figure must also appear in the project's `result`.
+- **Results in numbers:** `measure` in `src/data/projects.ts` draws a comparison as bars from zero. The yellow bar is the project's own result, and black is what it was held against. Every figure must also appear in the project's `result`.

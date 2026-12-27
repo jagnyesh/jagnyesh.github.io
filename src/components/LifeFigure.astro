@@ -134,7 +134,6 @@ const data = {
 							{series.height.map(([age, cm]) => <circle class="on" cx={RULER_X} cy={yOf(cm)} r="2" data-age={age} />)}
 						</g>
 						<line class="ground" x1={VIEW_LEFT} y1={GROUND} x2={RULER_X} y2={GROUND} />
-						<ellipse class="shadow" data-part="shadow" {...shape.shadow} />
 
 						<g opacity={shape.infant} data-part="infant">
 							<rect class="cloth" data-part="swaddle" {...shape.swaddle} />
@@ -305,6 +304,7 @@ const data = {
 		const scrub = q<HTMLInputElement>('[data-scrub]');
 		const play = q<HTMLButtonElement>('[data-play]');
 		const entries = [...root.querySelectorAll<HTMLElement>('.resource')];
+		const list = q<HTMLElement>('.history');
 		const rows = [...root.querySelectorAll<HTMLElement>('.history li')];
 		const dots = [...root.querySelectorAll<SVGCircleElement>('.dots circle')];
 		const sites = [...root.querySelectorAll<SVGGElement>('.site')];
@@ -344,6 +344,8 @@ const data = {
 			shown = k;
 			for (const el of entries) el.toggleAttribute('data-shown', Number(el.dataset.index) === k);
 			reveal(k);
+			// The newest entry is always first, so a list someone scrolled goes back to its top.
+			list.scrollTop = 0;
 			for (const row of rows) {
 				const i = Number(row.dataset.index);
 				row.hidden = i > k;
@@ -366,7 +368,7 @@ const data = {
 			const bmi = t >= 18 ? between(series.bmi, t) : null;
 			const s = shapeAt(t, cm, bmi);
 
-			const parts = ['armL', 'armR', 'legL', 'legR', 'neck', 'swaddle', 'collar', 'shoeL', 'shoeR', 'shadow', 'head'] as const;
+			const parts = ['armL', 'armR', 'legL', 'legR', 'neck', 'swaddle', 'collar', 'shoeL', 'shoeR', 'head'] as const;
 			for (const name of parts) setRect(part(name), s[name]);
 			for (const name of ['torso', 'fold', 'hairBack', 'hairFront'] as const) part(name).setAttribute('d', s[name]);
 			for (const name of ['hairBack', 'hairFront']) part(name).setAttribute('opacity', s.hairOpacity.toFixed(2));
@@ -730,9 +732,6 @@ const data = {
 		stroke: var(--mark);
 		stroke-width: 1.2;
 	}
-	.shadow {
-		fill: none;
-	}
 	.ruler text.covered {
 		opacity: 0;
 	}
@@ -798,7 +797,6 @@ const data = {
 		display: flex;
 		align-items: center;
 		gap: 0.375rem;
-		white-space: nowrap;
 	}
 	.key {
 		width: 0.625rem;
@@ -837,6 +835,10 @@ const data = {
 		text-align: left;
 		cursor: pointer;
 	}
+	/* Inside the edge, because the list clips on phones. */
+	.history button:focus-visible {
+		outline-offset: -2px;
+	}
 	.history button:hover {
 		background: var(--raised);
 	}
@@ -857,7 +859,7 @@ const data = {
 		display: inline-block;
 		width: 0.625rem;
 		height: 0.625rem;
-		margin-left: 0.5rem;
+		margin-left: 0.375rem;
 		border-radius: 50%;
 		background: var(--alert-mark);
 	}
@@ -941,6 +943,11 @@ const data = {
 		.count {
 			min-width: 0;
 		}
+		/* The date goes under the age, so the two never reach the count. */
+		.clock {
+			flex-direction: column;
+			line-height: 1.25;
+		}
 		.track {
 			grid-column: 1 / -1;
 			grid-row: 2;
@@ -948,28 +955,30 @@ const data = {
 	}
 	@media (min-width: 30rem) {
 		.person {
-			grid-template-columns: 13rem minmax(0, 1fr);
+			grid-template-columns: 12.5rem minmax(0, 1fr);
 		}
 	}
 	/* On a tablet the entry list sits beside the person, and the record runs full width under both. */
 	@media (min-width: 48rem) {
 		.clinical {
-			grid-template-columns: 24rem minmax(0, 1fr);
+			grid-template-columns: 23rem minmax(0, 1fr);
 			column-gap: 2rem;
 		}
+		/* Room for every entry from the start, so nothing below moves as they appear. */
 		.history {
-			height: auto;
+			height: 25.5rem;
 			overflow: visible;
+		}
+		/* The yellow field is as tall as what stands beside it, and she stands at the foot of it. */
+		.person {
+			align-content: end;
 		}
 	}
 	/* On a desktop the person, the entries and the record stand side by side. */
-	@media (min-width: 64rem) {
+	@media (min-width: 72rem) {
 		.body {
-			grid-template-columns: 24rem 18rem minmax(0, 1fr);
-		}
-		/* The yellow field is as tall as the record, and she stands at the foot of it. */
-		.person {
-			align-content: end;
+			grid-template-columns: 23rem 19.75rem minmax(0, 1fr);
+			column-gap: 1.75rem;
 		}
 		.clinical {
 			display: contents;

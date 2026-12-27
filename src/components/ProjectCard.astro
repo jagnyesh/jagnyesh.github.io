@@ -25,7 +25,7 @@ const Heading = full ? 'h2' : 'h3';
 	</div>
 	<div class="answer">
 		<p class="finding">{project.finding}</p>
-		{project.measure && <Measure measure={project.measure} />}
+		{project.measure && <Measure measure={project.measure} note={!full} />}
 		{full && <p>{project.summary}</p>}
 		{full && <p>{project.result}</p>}
 	</div>

@@ -3,6 +3,7 @@ export interface Measure {
 	what: string;
 	// The top of the scale. Bars start at zero.
 	max: number;
+	// `tested` marks the project's own result. The other rows are what it was held against.
 	rows: { label: string; value: number; text: string; tested?: boolean }[];
 	note?: string;
 }
@@ -85,6 +86,7 @@ export const projects: Project[] = [
 				{ label: 'LightGBM', value: 0.957, text: '0.957' },
 				{ label: 'Kumo', value: 0.952, text: '0.952', tested: true },
 			],
+			note: 'The readmission scores are inflated: 97.6% of readmissions come from 1,168 patients.',
 		},
 		language: 'Python',
 		repo: 'https://github.com/jagnyesh/omop-kumo-bench',
