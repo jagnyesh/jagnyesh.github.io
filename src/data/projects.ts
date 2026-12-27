@@ -20,9 +20,9 @@ export const projects: Project[] = [
 		summary:
 			'A medical-necessity denial is a claim the payer rejected because it judged the service not medically necessary. In rcm-ai, a knowledge graph built from public ICD-10-CM and Medicare coverage files makes the decision. A language model reads the clinical note for evidence and drafts the appeal. A deterministic checker fails any appeal that cites a code or policy the graph did not establish.',
 		result:
-			'The graph sent every miss to a human, and every step behind an appealable verdict names a source row. The test was a small set of synthetic cases, and the case labels still need human review.',
+			'The graph sent every miss to a human, and every step behind an appealable verdict names a source row.',
 		finding:
-			'Not on accuracy: the LLM-only baseline did better. The graph never upheld a denial that should have been appealed.',
+			'Not on accuracy: on a small set of synthetic cases, the LLM-only baseline did better. The graph never upheld a denial that should have been appealed, but the case labels still need human review.',
 		language: 'Python',
 		repo: 'https://github.com/jagnyesh/rcm-ai',
 		demos: [
@@ -53,7 +53,7 @@ export const projects: Project[] = [
 		result:
 			'LightGBM came out slightly ahead on 30-day readmission, and the two tied on ED visits within 90 days. The readmission scores are inflated, because most readmissions come from a small group of patients whom Synthea readmits every few weeks. Kumo needed no feature code, but it was not more accurate.',
 		finding:
-			'No: the tuned model with hand-built features matched or beat the graph neural network.',
+			'No: on synthetic patients, the tuned model with hand-built features matched or beat the graph neural network.',
 		language: 'Python',
 		repo: 'https://github.com/jagnyesh/omop-kumo-bench',
 	},
@@ -74,7 +74,7 @@ export const projects: Project[] = [
 		summary:
 			"merge-works is an interactive drawing of a machine. Each part is one step of the workflow: branches, CI, review, rebase, and merge. Add parallel lanes and watch the review queue grow faster than one reviewer can clear it. Each step maps to a stage of Anthropic's AI-Native SDLC Playbook. The README adds safety rules for regulated engineering. For example, a person, not an agent, merges any change that touches PHI. The drawing runs in the browser as one self-contained file, with no build step and no network calls.",
 		result:
-			'The time a change takes to pass CI stays flat. The time from passing CI to merge climbs.',
+			'At four or five lanes, the time a simulated change takes to pass CI stays flat. The time from passing CI to merge climbs.',
 		finding:
 			'In the simulation, at four or five lanes, changes wait for the one reviewer. That reviewer sets the limit on parallel work.',
 		language: 'HTML',

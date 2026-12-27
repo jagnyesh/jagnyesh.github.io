@@ -50,7 +50,7 @@ The deploy workflow runs the first three on every push and pull request. A failu
 
 ## The look
 
-- **Color:** the light blue and the red of Chicago's flag, with a dark blue ink on white. It is the same day and night; there is no dark mode. The blue marks the patient and the entry on show. The red marks a condition in the patient's record and nothing else.
+- **Color:** the light blue and the red of Chicago's flag, with a dark blue ink on white. It is the same day and night; there is no dark mode. The blue marks the patient, the entry on show and whatever the pointer is on. The red marks a condition in the patient's record and nothing else.
 - **Type:** [Anek Latin](https://github.com/EkType/Anek), by Ek Type in Mumbai, under the SIL Open Font License in `src/assets/fonts/OFL.txt`. Code and FHIR JSON use IBM Plex Mono.
 - **Layout:** one row, `.split` in `src/styles/global.css`, with what a thing is on the left and what there is to say about it on the right.
 - **Results:** in words. The projects are prototypes on synthetic data, so the site gives no scores for them.

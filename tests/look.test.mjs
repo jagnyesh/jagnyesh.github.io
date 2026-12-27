@@ -63,15 +63,23 @@ test('every line in the résumé data reaches the résumé page', () => {
 
 test('projects say what happened in words, not in scores from synthetic data', () => {
 	for (const p of projects) {
-		for (const words of [p.finding, p.result]) assert.doesNotMatch(words, /\d+\/\d+|\d+(\.\d+)?%|\b0\.\d{2,}|AUROC/, `${p.name}: ${words}`);
+		for (const words of [p.finding, p.result]) assert.doesNotMatch(words, /\d+\/\d+|\d+(\.\d+)?%|\b0\.\d{2,}|\b\d[\d,]* patients|\d+ hours|AUROC/, `${p.name}: ${words}`);
 		assert.ok(!p.result.includes(p.finding), `${p.name}: the result adds to the finding`);
+	}
+	// The home page shows the finding alone, so the finding itself says what it was tested on.
+	for (const name of ['rcm-ai', 'researchflow', 'omop-kumo-bench', 'merge-works']) {
+		assert.match(projects.find((p) => p.name === name).finding, /synthetic|simulation/i, name);
 	}
 	for (const name of ['', 'projects']) assert.doesNotMatch(page(name), /class="bar/, 'result bars');
 });
 
 test('the About page leaves the work history to the résumé', () => {
 	const text = decode(page('about'));
-	for (const role of resume.experience) assert.ok(!text.includes(role.org.split('/')[0]) || role.org === 'CDC', role.org);
+	for (const role of resume.experience) {
+		assert.ok(!text.includes(role.dates), role.dates);
+		// The introduction names the CDC. Every other employer is left to the résumé.
+		for (const org of [...role.org.split(/\/|, /), role.unit ?? role.org]) assert.ok(org === 'CDC' || !text.includes(org), org);
+	}
 	assert.ok(page('about').includes('href="/resume/"'));
 });
 
