@@ -1,4 +1,4 @@
-// Builds src/data/life.json, the data behind the home page's life figure, from one Synthea FHIR R4 bundle.
+// Builds src/data/life.json, the data behind the projects page's life figure, from one Synthea FHIR R4 bundle.
 // Synthea writes synthetic patients, so the figure shows no real person's data.
 //
 // The bundle is not committed (about 21 MB). To regenerate it with Synthea's master-branch-latest jar and Java 17:

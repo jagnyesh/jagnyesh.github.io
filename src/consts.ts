@@ -1,6 +1,6 @@
 export const SITE_TITLE = 'Jagnyesh Patra';
 export const SITE_DESCRIPTION =
-	'Jagnyesh Patra takes health data products from the first interview to launch.';
+	'Jagnyesh Patra takes health data products from concept to launch.';
 
 export const EMAIL = 'jagnyesh@gmail.com';
 export const GITHUB_URL = 'https://github.com/jagnyesh';

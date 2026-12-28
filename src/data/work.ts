@@ -16,13 +16,13 @@ export const work: Work[] = [
 	},
 	{
 		outcome: 'Prior authorization turnaround fell from 2 days to hours',
-		how: 'I designed the real-time data flow between clinics and labs behind it.',
+		how: 'I designed the real-time flow of data between clinics and labs.',
 		role: 'Senior Systems Analysis Consultant',
 		dates: 'April 2021 – December 2021',
 	},
 	{
 		outcome: 'QA caught 75% more defects before they reached production',
-		how: 'I redesigned how the team tested, and I owned its backlog, sprint planning and user stories.',
+		how: "I redesigned the team's QA process. I also owned the backlog, sprint planning and user stories for a cross-functional team.",
 		role: 'Senior Business Data Analyst',
 		dates: 'January 2022 – August 2023',
 	},

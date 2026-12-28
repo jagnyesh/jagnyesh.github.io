@@ -63,15 +63,16 @@ test('the home page leads with product work, ahead of the projects', () => {
 	}
 });
 
-test('the work on the home page claims nothing that the résumé does not', () => {
+test('every figure in the work on the home page is in that role on the résumé', () => {
 	for (const item of work) {
 		const source = resume.experience.find((role) => role.dates === item.dates && role.org.startsWith('Optum'));
 		assert.ok(source, item.role);
 		assert.equal(item.role, source.title);
 		const bullets = source.bullets.join(' ');
 		for (const figure of `${item.outcome} ${item.how}`.match(/\d[\d,]*[%+BM]*/g) ?? []) {
-			// HL7 v2 and USCDI v1 are names of standards.
-			assert.ok(bullets.includes(figure), `${figure} in ${item.outcome}`);
+			// A whole number, so that 2 does not pass on the strength of $2M.
+			const whole = new RegExp(`(?<![\\d.$])${figure.replace('+', '\\+')}(?![\\d.%+BM])`);
+			assert.match(bullets, whole, `${figure} in ${item.outcome}`);
 		}
 	}
 });

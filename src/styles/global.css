@@ -1,6 +1,6 @@
 :root {
-	/* Dark ink on white and one strong blue, for what came of the work and for what to press. The pale blue marks the entry
-	   on show. The red marks one thing, a condition in the patient's record. */
+	/* Dark ink on white and one strong blue, for what came of the work, the main button and the page you are on. The pale
+	   blue marks the patient, the entry on show and a link under the pointer. The red marks one thing, a condition in the patient's record. */
 	--bg: #ffffff;
 	--text: #14213a;
 	--secondary: #3b4a63;

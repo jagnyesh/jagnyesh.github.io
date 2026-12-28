@@ -1,4 +1,4 @@
-// Draws the person in the home page's life figure. The server renders the final frame with it, and the browser
+// Draws the person in the projects page's life figure. The server renders the final frame with it, and the browser
 // redraws every frame of the animation with it, so both always agree on the shape.
 // Height comes from the record's Body Height observations. Proportions follow the usual growth ratios: a newborn's
 // head is about a quarter of its length, an adult's about an eighth.
