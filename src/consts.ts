@@ -1,6 +1,6 @@
 export const SITE_TITLE = 'Jagnyesh Patra';
 export const SITE_DESCRIPTION =
-	'Jagnyesh Patra maps clinical data to FHIR and OMOP and checks AI output against those standards.';
+	'Jagnyesh Patra takes health data products from the first interview to launch.';
 
 export const EMAIL = 'jagnyesh@gmail.com';
 export const GITHUB_URL = 'https://github.com/jagnyesh';

@@ -1,19 +1,19 @@
 :root {
-	/* The blue and the red of Chicago's flag, with a dark blue ink on white. The blue marks the patient and the entry on
-	   show. The red marks one thing, a condition in the patient's record. */
+	/* Dark ink on white and one strong blue, for what came of the work and for what to press. The pale blue marks the entry
+	   on show. The red marks one thing, a condition in the patient's record. */
 	--bg: #ffffff;
-	--text: #0b2239;
-	--secondary: #34495e;
-	--muted: #5a6b7d;
-	--mark: #b3ddf2;
-	--on-mark: #0b2239;
+	--text: #14213a;
+	--secondary: #3b4a63;
+	--muted: #5b687e;
+	--mark: #dce8f7;
+	--on-mark: #14213a;
 	--alert-mark: #c8102e;
 	/* The person's skin, in a deeper tone of the field she stands on. */
-	--figure: #6f9fbc;
+	--figure: #7d9cc6;
 	--surface: var(--bg);
 	--raised: color-mix(in srgb, var(--text) 6%, transparent);
 	--border: color-mix(in srgb, var(--text) 25%, transparent);
-	--accent: var(--text);
+	--accent: #0b4a99;
 
 	/* Field colors for MappingFigure, which no page uses at the moment. */
 	--field-1: #0e6b6b;
@@ -72,18 +72,16 @@ h1,
 h2,
 h3,
 h4 {
-	font-weight: 700;
-	font-stretch: 85%;
-	line-height: 1.15;
+	font-weight: 650;
+	line-height: 1.2;
 	margin: 0 0 0.5rem;
 }
 
 h1 {
-	font-size: clamp(2.5rem, 1.75rem + 3vw, 4rem);
-	font-weight: 750;
-	font-stretch: 80%;
-	line-height: 1;
-	letter-spacing: -0.015em;
+	font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+	font-weight: 650;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
 	text-wrap: balance;
 }
 
@@ -227,6 +225,20 @@ main.narrow > .prose {
 	.split {
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 	}
+}
+
+/* A list of rows, each closed off by a rule, so a long list scans like a table. */
+.rows > * {
+	border-top: 1px solid var(--border);
+	padding: 1.75rem 0;
+}
+
+.rows > .split + .split {
+	margin-top: 0;
+}
+
+.rows p {
+	margin-bottom: 0.5rem;
 }
 
 /* Dates, places and links on one line, set apart by space. */

@@ -7,3 +7,4 @@ The look of the site is described in README.md, under "The look".
 - 2026-12-27: No dark mode. The site stays white day and night.
 - 2026-12-27: No scores or result bars for projects tested on synthetic data. Say what happened in words.
 - 2026-12-27: The About page does not repeat the work history. The résumé holds it.
+- 2026-12-27: The site has a clean business look. It leads with product work at UnitedHealth Group, not with degrees or informatics.

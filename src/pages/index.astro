@@ -1,9 +1,9 @@
 ---
-import LifeFigure from '../components/LifeFigure.astro';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { EMAIL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { projects } from '../data/projects';
+import { work } from '../data/work';
 import Base from '../layouts/Base.astro';
 import { getPublishedPosts } from '../lib/posts';
 
@@ -13,25 +13,37 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<h1>I map clinical data to FHIR and OMOP, and check AI output against those standards</h1>
-	<div class="intro">
+	<div class="hero">
+		<h1>I take health data products from the first interview to launch</h1>
 		<p class="lede">
-			I'm Jagnyesh Patra, and I work at Tufts Medicine. Since 2019 I've worked on healthcare data at providers, a payer
-			and its pharmacy benefit manager, and the CDC. I started in product roles, and now I write the code and the
-			evaluations too.
+			I'm Jagnyesh Patra. Agile product work at UnitedHealth Group shaped how I build: talk to the people who will use
+			it, write the stories, ship, and measure. I now work at Tufts Medicine, and I write the code too.
 		</p>
-		<div>
-			<p class="proof">
-				At Optum I set the HL7 v2-to-FHIR mapping standards that eight business units adopted. I also led development of
-				Patient Access APIs certified for USCDI v1.
-			</p>
-			<p class="actions">
-				<a class="button" href="/projects/">What each project found</a>
-				<a href="/resume/">Résumé</a>
-			</p>
-		</div>
+		<p class="actions">
+			<a class="button" href="#work">See my work</a>
+			<a href="/resume/">Résumé</a>
+		</p>
 	</div>
-	<LifeFigure />
+
+	<section id="work" aria-labelledby="work-heading">
+		<h2 id="work-heading">What my teams delivered at UnitedHealth Group</h2>
+		<ul class="plain-list rows">
+			{
+				work.map((item) => (
+					<li class="split">
+						<h3>{item.outcome}</h3>
+						<div>
+							<p>{item.how}</p>
+							<p class="meta">
+								<span>{item.role}</span>
+								<span>{item.dates}</span>
+							</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
 
 	{
 		featured.length > 0 && (
@@ -47,8 +59,9 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 	}
 
 	<section aria-labelledby="projects">
-		<h2 id="projects">Projects</h2>
-		<ul class="plain-list">
+		<h2 id="projects">Projects of my own</h2>
+		<p class="lede note">I build these outside work, with AI agents, to test an idea and report what happened.</p>
+		<ul class="plain-list rows">
 			{projects.map((project) => <ProjectCard project={project} />)}
 		</ul>
 	</section>
@@ -69,38 +82,40 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 			</section>
 		)
 	}
+
+	<section class="split" aria-labelledby="contact">
+		<h2 id="contact">Get in touch</h2>
+		<p class="lede">Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, or find me on <a href={LINKEDIN_URL}>LinkedIn</a>.</p>
+	</section>
 </Base>
 <style>
-	h1 {
-		margin: 0.5rem 0 1.5rem;
-	}
-	.intro {
+	.hero {
 		display: grid;
-		gap: 1rem 4rem;
-		margin-bottom: 2rem;
+		gap: 1.75rem;
+		max-width: 56rem;
+		padding: clamp(1rem, 5vw, 4rem) 0 1rem;
 	}
-	.lede {
+	.hero > * {
 		margin: 0;
 	}
-	.proof {
-		margin-bottom: 1.25rem;
+	.lede {
+		max-width: var(--narrow);
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.75rem 1.5rem;
-		margin: 0;
 	}
 	.button {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		padding: 0 1.125rem;
-		background: var(--mark);
-		color: var(--on-mark);
+		padding: 0 1.25rem;
+		background: var(--accent);
+		color: var(--bg);
 		border-radius: var(--radius);
-		font-weight: 700;
+		font-weight: 600;
 		text-decoration: none;
 	}
 	.button:hover {
@@ -108,18 +123,24 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 		color: var(--bg);
 	}
 	section {
-		margin-top: 5rem;
+		margin-top: clamp(4rem, 9vw, 7rem);
+		scroll-margin-top: 1.5rem;
 	}
 	section > h2 {
-		margin: 0 0 2rem;
-		font-size: 2.5rem;
+		margin: 0 0 1.5rem;
+		font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+	}
+	.note {
+		margin-bottom: 2rem;
+	}
+	h3 {
+		margin: 0;
+		color: var(--accent);
+		font-size: 1.5rem;
+		line-height: 1.25;
+		text-wrap: balance;
 	}
 	.more {
 		margin-top: 1.5rem;
-	}
-	@media (min-width: 52rem) {
-		.intro {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		}
 	}
 </style>

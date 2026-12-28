@@ -33,6 +33,7 @@ Set `featured: true` to put the post in the **Start here** list on the home page
 
 ## Edit the other pages
 
+- `src/data/work.ts` holds the work at the top of the home page. Every figure in it comes from the résumé.
 - `src/data/projects.ts` holds the projects on the home page and the projects page.
 - `src/data/resume.ts` holds the résumé. It is transcribed from the résumé document, without the phone number. Change both when either one changes.
 - `src/consts.ts` holds the site title, the description, and the contact links.
@@ -50,7 +51,7 @@ The deploy workflow runs the first three on every push and pull request. A failu
 
 ## The look
 
-- **Color:** the light blue and the red of Chicago's flag, with a dark blue ink on white. It is the same day and night; there is no dark mode. The blue marks the patient, the entry on show and whatever the pointer is on. The red marks a condition in the patient's record and nothing else.
+- **Color:** dark ink on white with one strong blue, for what came of the work and for what to press. It is the same day and night; there is no dark mode. The pale blue marks the entry on show. The red marks a condition in the patient's record and nothing else.
 - **Type:** [Anek Latin](https://github.com/EkType/Anek), by Ek Type in Mumbai, under the SIL Open Font License in `src/assets/fonts/OFL.txt`. Code and FHIR JSON use IBM Plex Mono.
 - **Layout:** one row, `.split` in `src/styles/global.css`, with what a thing is on the left and what there is to say about it on the right.
 - **Results:** in words. The projects are prototypes on synthetic data, so the site gives no scores for them.

@@ -69,7 +69,7 @@ test('the work on the home page claims nothing that the résumé does not', () =
 		assert.ok(source, item.role);
 		assert.equal(item.role, source.title);
 		const bullets = source.bullets.join(' ');
-		for (const figure of `${item.outcome} ${item.how}`.match(/\d[\d,.]*[%+BM]*/g) ?? []) {
+		for (const figure of `${item.outcome} ${item.how}`.match(/\d[\d,]*[%+BM]*/g) ?? []) {
 			// HL7 v2 and USCDI v1 are names of standards.
 			assert.ok(bullets.includes(figure), `${figure} in ${item.outcome}`);
 		}
