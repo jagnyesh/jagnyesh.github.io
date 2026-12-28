@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { projects } from '../src/data/projects.ts';
 import * as resume from '../src/data/resume.ts';
+import { work } from '../src/data/work.ts';
 
 const files = (dir, ext) =>
 	readdirSync(dir).flatMap((name) => {
@@ -47,6 +48,31 @@ test('the home page gives each project its question, its finding and its links',
 	for (const p of projects) {
 		for (const words of [p.name, p.question, p.finding]) assert.ok(text.includes(words), words);
 		for (const url of [p.repo, ...(p.demos ?? []).map((d) => d.url)]) assert.ok(html.includes(`href="${url}"`), url);
+	}
+});
+
+test('the home page leads with product work, ahead of the projects', () => {
+	const html = page('');
+	const text = decode(html);
+	assert.doesNotMatch(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], /FHIR|OMOP|HL7/, 'the headline is for people outside informatics');
+	assert.ok(!html.includes('data-life'), 'the patient record is on the projects page');
+	assert.ok(work.length >= 3);
+	for (const item of work) {
+		for (const words of [item.outcome, item.how, item.role]) assert.ok(text.includes(words), words);
+		assert.ok(text.indexOf(item.outcome) < text.indexOf(projects[0].question), 'work comes before projects');
+	}
+});
+
+test('the work on the home page claims nothing that the résumé does not', () => {
+	for (const item of work) {
+		const source = resume.experience.find((role) => role.dates === item.dates && role.org.startsWith('Optum'));
+		assert.ok(source, item.role);
+		assert.equal(item.role, source.title);
+		const bullets = source.bullets.join(' ');
+		for (const figure of `${item.outcome} ${item.how}`.match(/\d[\d,.]*[%+BM]*/g) ?? []) {
+			// HL7 v2 and USCDI v1 are names of standards.
+			assert.ok(bullets.includes(figure), `${figure} in ${item.outcome}`);
+		}
 	}
 });
 
@@ -132,6 +158,7 @@ test('text stays readable on the white page', () => {
 	for (const ink of ['text', 'secondary', 'muted']) {
 		assert.ok(contrast(t[ink], t.bg) >= 4.5, `${ink} on bg is ${contrast(t[ink], t.bg).toFixed(2)}`);
 	}
+	assert.ok(contrast(t.accent, t.bg) >= 7, 'headings and buttons in the accent color');
 	assert.ok(contrast(t['on-mark'], t.mark) >= 7, 'text on the mark color');
 	assert.ok(contrast(t['alert-mark'], t.mark) >= 3, 'a condition on the mark color');
 });
@@ -146,7 +173,7 @@ test('the site is white day and night', () => {
 });
 
 test('the figure opens with its condition marks on, as its legend says', () => {
-	const marks = [...page('').matchAll(/<g class="(site(?: [^"]*)?)"/g)].map((m) => m[1].split(' '));
+	const marks = [...page('projects').matchAll(/<g class="(site(?: [^"]*)?)"/g)].map((m) => m[1].split(' '));
 	assert.ok(marks.length > 0);
 	for (const names of marks) assert.ok(names.includes('on'), names.join(' '));
 });
