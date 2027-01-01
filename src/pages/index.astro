@@ -13,82 +13,87 @@ const featured = posts.filter((post) => post.data.featured).slice(0, 6);
 const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 ---
 
-<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION} board>
 	<div class="hero">
 		<h1>I take health data products from concept to launch</h1>
-		<CareerDiagram />
-		<p class="lede">
-			I'm Jagnyesh Patra. Agile product work at UnitedHealth Group shaped how I build: talk to the people who will use
-			it, write the stories, ship, and measure. I now work at Tufts Medicine, and I write the code too.
-		</p>
-		<p class="actions">
-			<a class="button" href="#work">See my work</a>
-			<a href="/resume/">Résumé</a>
-		</p>
+		<div class="panel">
+			<CareerDiagram />
+			<p class="lede">
+				I'm Jagnyesh Patra. Agile product work at UnitedHealth Group shaped how I build: talk to the people who will use
+				it, write the stories, ship, and measure. I now work at Tufts Medicine, and I write the code too.
+			</p>
+			<p class="actions">
+				<a class="button" href="#work">See my work</a>
+				<a href="/resume/">Résumé</a>
+				<button type="button" data-fan hidden>Stop the fan</button>
+			</p>
+		</div>
 	</div>
 
-	<section id="work" aria-labelledby="work-heading">
-		<h2 id="work-heading">What my teams delivered at UnitedHealth Group</h2>
-		<ul class="plain-list rows">
-			{
-				work.map((item) => (
-					<li class="split">
-						<h3>{item.outcome}</h3>
-						<div>
-							<p>{item.how}</p>
-							<p class="meta">
-								<span>{item.role}</span>
-								<span>{item.dates}</span>
-							</p>
-						</div>
-					</li>
-				))
-			}
-		</ul>
-	</section>
+	<div class="sheet">
+		<section id="work" aria-labelledby="work-heading">
+			<h2 id="work-heading">What my teams delivered at UnitedHealth Group</h2>
+			<ul class="plain-list rows">
+				{
+					work.map((item) => (
+						<li class="split">
+							<h3>{item.outcome}</h3>
+							<div>
+								<p>{item.how}</p>
+								<p class="meta">
+									<span>{item.role}</span>
+									<span>{item.dates}</span>
+								</p>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</section>
 
-	{
-		featured.length > 0 && (
-			<section aria-labelledby="start-here">
-				<h2 id="start-here">Start here</h2>
-				<ul class="plain-list">
-					{featured.map((post) => (
-						<PostCard post={post} />
-					))}
-				</ul>
-			</section>
-		)
-	}
+		{
+			featured.length > 0 && (
+				<section aria-labelledby="start-here">
+					<h2 id="start-here">Start here</h2>
+					<ul class="plain-list">
+						{featured.map((post) => (
+							<PostCard post={post} />
+						))}
+					</ul>
+				</section>
+			)
+		}
 
-	<section aria-labelledby="projects">
-		<h2 id="projects">Projects of my own</h2>
-		<p class="lede note">I build these outside work, with AI agents, to test an idea and report what happened.</p>
-		<ul class="plain-list rows">
-			{projects.map((project) => <ProjectCard project={project} />)}
-		</ul>
-	</section>
+		<section aria-labelledby="projects">
+			<h2 id="projects">Projects of my own</h2>
+			<p class="lede note">I build these outside work, with AI agents, to test an idea and report what happened.</p>
+			<ul class="plain-list rows">
+				{projects.map((project) => <ProjectCard project={project} />)}
+			</ul>
+		</section>
 
-	{
-		recent.length > 0 && (
-			<section aria-labelledby="recent">
-				<h2 id="recent">Recent posts</h2>
-				<ul class="plain-list">
-					{recent.map((post) => (
-						<PostCard post={post} />
-					))}
-				</ul>
-				<p class="meta more">
-					<a href="/posts/">All posts</a>
-					<a href="/rss.xml">RSS</a>
-				</p>
-			</section>
-		)
-	}
+		{
+			recent.length > 0 && (
+				<section aria-labelledby="recent">
+					<h2 id="recent">Recent posts</h2>
+					<ul class="plain-list">
+						{recent.map((post) => (
+							<PostCard post={post} />
+						))}
+					</ul>
+					<p class="meta more">
+						<a href="/posts/">All posts</a>
+						<a href="/rss.xml">RSS</a>
+					</p>
+				</section>
+			)
+		}
 
-	<section class="split" aria-labelledby="contact">
-		<h2 id="contact">Get in touch</h2>
-		<p class="lede">Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, or find me on <a href={LINKEDIN_URL}>LinkedIn</a>.</p>
-	</section>
+		<section class="split" aria-labelledby="contact">
+			<h2 id="contact">Get in touch</h2>
+			<p class="lede">Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, or find me on <a href={LINKEDIN_URL}>LinkedIn</a>.</p>
+		</section>
+	</div>
 </Base>
 <style>
 	.hero {
@@ -96,7 +101,8 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 		gap: 1.75rem;
 		padding: clamp(1rem, 5vw, 4rem) 0 1rem;
 	}
-	.hero > * {
+	.hero > *,
+	.panel > * {
 		min-width: 0;
 		margin: 0;
 	}
@@ -105,6 +111,41 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 	}
 	.lede {
 		max-width: var(--narrow);
+	}
+	/* The words sit on panels that let the photo through. */
+	.panel {
+		display: grid;
+		gap: 1.75rem;
+		padding: clamp(1rem, 2.5vw, 1.75rem);
+		background: var(--panel);
+		border-radius: var(--radius);
+	}
+	.sheet {
+		position: relative;
+		margin-top: clamp(4rem, 9vw, 7rem);
+		padding-block: clamp(3rem, 7vw, 5rem);
+	}
+	.sheet::before {
+		content: '';
+		position: absolute;
+		inset: 0 -50vw;
+		z-index: -1;
+		background: var(--panel);
+	}
+	.sheet > :first-child {
+		margin-top: 0;
+	}
+	.actions button {
+		margin-left: auto;
+		padding: 0.5rem 0;
+		background: none;
+		border: 0;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
 	}
 	.actions {
 		display: flex;
@@ -118,7 +159,7 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 		min-height: 2.75rem;
 		padding: 0 1.25rem;
 		background: var(--accent);
-		color: var(--bg);
+		color: var(--on-accent);
 		border-radius: var(--radius);
 		font-weight: 600;
 		text-decoration: none;

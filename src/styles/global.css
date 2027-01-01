@@ -8,6 +8,8 @@
 	--muted: #5a6783;
 	--mark: #d5e2ff;
 	--on-mark: #111d3a;
+	/* Work that was on, in the stage under the pointer. */
+	--mark-lit: #a6c3ff;
 	--alert-mark: #d0112b;
 	/* The person's skin, in a deeper tone of the field she stands on. */
 	--figure: #7f97cf;
@@ -15,6 +17,7 @@
 	--raised: color-mix(in srgb, var(--text) 6%, transparent);
 	--border: color-mix(in srgb, var(--text) 25%, transparent);
 	--accent: #1546c8;
+	--on-accent: #ffffff;
 
 	/* Field colors for MappingFigure, which no page uses at the moment. */
 	--field-1: #0e6b6b;
@@ -35,6 +38,32 @@
 
 	/* White day and night. `only` also stops a browser from darkening the page by itself. */
 	color-scheme: only light;
+}
+
+/* The home page lies on a photo of an open PC, so its words are light and everything longer than a headline sits on a
+   panel that the photo shows through. On paper it is black on white like the rest. */
+@media screen {
+	.on-board {
+		--bg: #081127;
+		--text: #ffffff;
+		--secondary: #d3def5;
+		--muted: #b3c3e6;
+		--mark: #21479f;
+		--on-mark: #ffffff;
+		--mark-lit: #2a5fe0;
+		--accent: #8fb6ff;
+		--on-accent: #081127;
+		--panel: color-mix(in srgb, var(--bg) 80%, transparent);
+		--raised: color-mix(in srgb, var(--text) 8%, transparent);
+		--border: color-mix(in srgb, var(--text) 28%, transparent);
+		isolation: isolate;
+		overflow-x: clip;
+		color: var(--text);
+	}
+
+	.on-board main {
+		padding-bottom: 0;
+	}
 }
 
 *,

@@ -477,11 +477,11 @@ const keys = {
 		opacity: 1;
 	}
 	.lit .lanes {
-		--mark: #a6c3ff;
+		--mark: var(--mark-lit);
 	}
 	.wide .lit .stages {
 		--bg: var(--accent);
-		--text: #ffffff;
+		--text: var(--on-accent);
 	}
 	.tall .lit .stages {
 		--text: var(--accent);
@@ -492,7 +492,7 @@ const keys = {
 	}
 	.flow path {
 		fill: none;
-		stroke: #ffffff;
+		stroke: var(--bg);
 		stroke-width: 1.75;
 		stroke-linecap: round;
 		stroke-dasharray: 7 15;

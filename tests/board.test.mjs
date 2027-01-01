@@ -65,7 +65,7 @@ test('every ink can be read on the panel, even with the brightest part of the ph
 
 test('the fan turns, can be stopped, and stays still for people who ask for less motion', () => {
 	const still = /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g;
-	assert.match((css.match(still) ?? []).join(''), /animation:[^;}]*spin[^;}]*infinite/);
+	assert.match((css.match(still) ?? []).join(''), /animation:(?=[^;}]*spin)[^;}]*infinite/);
 	assert.doesNotMatch(css.replace(still, ''), /animation:[^;}]*spin/);
 	assert.match(home, /<button[^>]*data-fan[^>]*>\s*Stop the fan\s*<\/button>/);
 });

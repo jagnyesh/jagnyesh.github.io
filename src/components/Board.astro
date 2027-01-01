@@ -1,0 +1,104 @@
+---
+// The photo of an open PC behind the home page. It stays put while the page scrolls over it, and its fan turns.
+// The photo lies on its side on wide screens, which puts the fan beside the headline, and stands up on phones.
+import fan from '../assets/board/fan.webp';
+import tall from '../assets/board/tall.webp';
+import wide from '../assets/board/wide.webp';
+---
+
+<div class="board" data-board aria-hidden="true">
+	<div class="photo">
+		<picture>
+			<source media="(max-aspect-ratio: 1/1)" srcset={tall.src} width={tall.width} height={tall.height} />
+			<img class="scene" src={wide.src} width={wide.width} height={wide.height} alt="" fetchpriority="high" />
+		</picture>
+		<img class="fan" src={fan.src} width={fan.width} height={fan.height} alt="" />
+	</div>
+</div>
+
+<script>
+	const fan = document.querySelector<HTMLElement>('.board .fan');
+	for (const button of document.querySelectorAll<HTMLButtonElement>('[data-fan]')) {
+		const spin = fan?.getAnimations?.()[0];
+		// No motion, no switch: people who ask for less motion see a still fan.
+		if (!spin) continue;
+		button.hidden = false;
+		let frame = 0;
+		button.addEventListener('click', () => {
+			const stop = button.textContent!.trim() === 'Stop the fan';
+			button.textContent = stop ? 'Start the fan' : 'Stop the fan';
+			cancelAnimationFrame(frame);
+			if (!stop) spin.play();
+			const from = spin.playbackRate;
+			const began = performance.now();
+			// It runs down and up over a second and a half, the way a fan does.
+			const turn = (now: number) => {
+				const done = Math.min(1, Math.max(0, (now - began) / 1500));
+				spin.playbackRate = from + ((stop ? 0 : 1) - from) * (1 - (1 - done) ** 2);
+				if (done < 1) frame = requestAnimationFrame(turn);
+				else if (stop) spin.pause();
+			};
+			frame = requestAnimationFrame(turn);
+		});
+	}
+</script>
+
+<style>
+	.board {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		background: var(--bg);
+	}
+	/* Big enough to cover the window at either shape, from the corner where the fan is. */
+	.photo {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: max(100vw, 133.34vh);
+		aspect-ratio: 4 / 3;
+	}
+	.scene {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	/* The fan's place in the photo. */
+	.fan {
+		position: absolute;
+		left: 77.93%;
+		top: 35.63%;
+		width: 41.47%;
+		height: auto;
+		translate: -50% -50%;
+	}
+	@media (max-aspect-ratio: 1/1) {
+		.photo {
+			right: auto;
+			left: 0;
+			width: max(100vw, 75.08vh);
+			aspect-ratio: 1000 / 1332;
+		}
+		.fan {
+			left: 35.63%;
+			top: 22.07%;
+			width: 55.27%;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.fan {
+			animation: spin 1.7s linear infinite;
+		}
+	}
+	@keyframes spin {
+		to {
+			rotate: -360deg;
+		}
+	}
+	@media print {
+		.board {
+			display: none;
+		}
+	}
+</style>
