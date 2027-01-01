@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { lanes, stages } from '../src/data/path.ts';
 import { work } from '../src/data/work.ts';
+import { at, edges, signal } from '../src/lib/timing.ts';
 
 const html = readFileSync('dist/index.html', 'utf8');
 const words = (part) =>
@@ -35,6 +36,40 @@ test('the stages, their years and their order are the ones J gave', () => {
 		lanes.find((l) => l.name === 'Code').labels.map((l) => l.text),
 		['C, C++, Java', 'R and Python', 'SQL and SAS', 'Python', 'Agentic-AI-DLC'],
 	);
+});
+
+test('each line is high in the years it should be', () => {
+	assert.deepEqual(Object.fromEntries(lanes.map((l) => [l.name, l.on])), {
+		Hardware: [[0, 2], [6, 7]],
+		Code: [[0.6, 1.3], [3, 7]],
+		Data: [[2.25, 7]],
+		Product: [[2.5, 3], [4, 7]],
+	});
+});
+
+test('a line runs high while the work is on and low while it is off', () => {
+	const marks = edges(0, 100, 4);
+	assert.equal(at(marks, 2.5), 250);
+	const track = { marks, low: 50, high: 20, slope: 10 };
+	assert.equal(signal([[1, 2]], track).line, 'M0 50L100 50L110 20L200 20L210 50L400 50');
+	assert.equal(signal([[0, 1], [3, 4]], track).line, 'M0 20L100 20L110 50L300 50L310 20L400 20', 'high at both ends');
+	assert.equal(signal([[1, 2]], track).fill, 'M100 50L110 20L200 20L210 50Z');
+	assert.equal(signal([[1, 2]], { ...track, standing: true }).line, 'M50 0L50 100L20 110L20 200L50 210L50 400', 'standing up');
+});
+
+test('each button lies over its own stage', () => {
+	const size = (name) => drawing(name).match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
+	const places = (name, prop) => {
+		const part = figure.slice(figure.indexOf(`data-drawing="${name}"`)).split('</svg>')[1];
+		return [...part.matchAll(new RegExp(`data-stage="\\d"[^>]*style="[^"]*?${prop}:\\s*([\\d.]+)%`, 'g'))].slice(0, stages.length).map((m) => Number(m[1]) / 100);
+	};
+	const near = (got, want, what) => assert.ok(Math.abs(got - want) < 0.5, `${what}: ${got} is not ${want}`);
+	const boxes = [...drawing('wide').matchAll(/class="bus[^"]*"[^>]* d="M([\d.]+) /g)].map((m) => Number(m[1]));
+	const rows = [...drawing('tall').matchAll(/<line class="tick"[^>]* y1="([\d.]+)"/g)].map((m) => Number(m[1]));
+	assert.equal(places('wide', 'left').length, stages.length);
+	assert.equal(places('tall', 'top').length, stages.length);
+	places('wide', 'left').forEach((left, i) => near(left * size('wide')[0], boxes[i], `box ${i}`));
+	places('tall', 'top').forEach((top, i) => near(top * size('tall')[1], rows[i], `row ${i}`));
 });
 
 test('the diagram sits between the headline and the introduction', () => {

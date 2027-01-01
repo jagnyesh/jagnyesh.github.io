@@ -273,12 +273,16 @@ const keys = {
 		height: auto;
 		overflow: visible;
 	}
-	@media (max-width: 51.99rem) {
+	/* The wide drawing needs room for its words to stay readable. Until then the tall one shows, at the size of a phone. */
+	.tall {
+		max-width: 26rem;
+	}
+	@media (max-width: 63.99rem) {
 		.wide {
 			display: none;
 		}
 	}
-	@media (min-width: 52rem) {
+	@media (min-width: 64rem) {
 		.tall {
 			display: none;
 		}
@@ -407,7 +411,8 @@ const keys = {
 		font-weight: 400;
 	}
 	@media print {
-		button {
+		button,
+		.how {
 			display: none;
 		}
 	}

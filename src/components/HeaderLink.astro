@@ -22,16 +22,19 @@ const isActive = typeof href === 'string' && section !== undefined && href.start
 		border-width: 0 0 2px;
 		text-decoration: none;
 	}
-	/* The four links keep to one row on the narrowest phones. */
-	@media (max-width: 22rem) {
-		a {
-			padding-inline: 0.5rem;
-		}
-	}
 	a.active {
 		background: var(--mark);
 		border-width: 2px 2px 0;
 		padding-block: 0 2px;
 		font-weight: 700;
+	}
+	/* The four links keep to one row on the narrowest phones. */
+	@media (max-width: 22rem) {
+		a {
+			padding-inline: 0.5rem;
+		}
+		a.active {
+			padding-inline: calc(0.5rem - 2px);
+		}
 	}
 </style>
