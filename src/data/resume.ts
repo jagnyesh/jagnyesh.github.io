@@ -16,11 +16,11 @@ export const summary =
 
 export const experience: Role[] = [
 	{
-		title: 'Software Product Development Analyst III',
+		title: 'Clinical & Translational Research Innovation Analyst III',
 		org: 'Tufts Medicine',
 		unit: 'Tufts Clinical and Translational Science Institute',
 		location: 'Remote',
-		dates: 'September 2026 – Present',
+		dates: 'August 2026 – Present',
 		bullets: [
 			"Lead the team's evaluation of AI tools for development and data discovery across Epic (Cogito Assistant, Agent Factory), Databricks (Genie), and GitHub (Copilot). Briefed leadership on strengths and limits, including PHI governance and reproducibility, and proposed a scoped Genie pilot.",
 			'Designed and built a self-paced FunSQL and Julia trainer that takes SQL-only analysts through OMOP concept lookup, source-to-standard vocabulary mapping, hierarchy traversal, and cohort building. It runs offline on a bundled synthetic OMOP database.',
@@ -31,7 +31,7 @@ export const experience: Role[] = [
 		org: 'University of Illinois Chicago',
 		unit: 'Center for Clinical and Translational Science',
 		location: 'Chicago, IL',
-		dates: 'August 2023 – December 2025',
+		dates: 'August 2023 – November 2025',
 		bullets: [
 			'Designed a data layer on the OMOP Common Data Model that unified data from multiple EHR systems into one standard representation. The layer improved research data quality by 30%.',
 			'Led development of a near real-time clinical data pipeline from Epic that cut research data access from 2 weeks to hours for 50+ active studies.',
@@ -107,7 +107,7 @@ export const experience: Role[] = [
 		location: 'Mumbai, India',
 		dates: '2014 – 2017',
 		bullets: [
-			'Built credit risk ML models that improved prediction accuracy by 4% on a $10M+ loan portfolio. Led a digital lending product for 100K+ small and medium enterprises. It cut customer acquisition costs by 14%. Mentored 10 analysts.',
+			'Worked across sales, data analysis and product on digital business loans. Built credit risk models that improved default prediction by 4%, and ran A/B tests that cut drop-offs in the online application by up to 14%.',
 		],
 	},
 ];
