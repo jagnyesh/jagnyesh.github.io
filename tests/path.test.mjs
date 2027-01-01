@@ -1,0 +1,98 @@
+// Guards the career diagram on the home page. Run `npm run build` first: these read the built page.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { lanes, stages } from '../src/data/path.ts';
+import { work } from '../src/data/work.ts';
+
+const html = readFileSync('dist/index.html', 'utf8');
+const words = (part) =>
+	part
+		.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/&#39;/g, "'")
+		.replace(/&quot;/g, '"')
+		.replace(/&amp;/g, '&')
+		.replace(/\s+/g, ' ');
+const figure = html.match(/<figure[^>]*data-path[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+const drawing = (name) => figure.match(new RegExp(`<svg[^>]*data-drawing="${name}"[^>]*>[\\s\\S]*?</svg>`))?.[0] ?? '';
+const panels = [...figure.matchAll(/<div[^>]*data-panel="(\d)"[^>]*>([\s\S]*?)<\/div>/g)];
+
+test('the stages, their years and their order are the ones J gave', () => {
+	assert.deepEqual(
+		stages.map((s) => [s.lines.join(' '), s.year]),
+		[
+			['P2P networks, file sharing and building computers', 'Early 90s'],
+			['B.E. Electronics and Telecom', '2009'],
+			['Marketing/Finance @ Aditya Birla Finance, Reliance Jio', '2014'],
+			['M.S. Industrial Engineering', '2017'],
+			['UnitedHealth Group', '2019'],
+			['Clinical Informatics at UIC, Tufts Medicine', '2023'],
+			['Building with agents', '2026'],
+		],
+	);
+	assert.deepEqual(
+		lanes.find((l) => l.name === 'Code').labels.map((l) => l.text),
+		['C, C++, Java', 'R and Python', 'SQL and SAS', 'Python', 'Agentic-AI-DLC'],
+	);
+});
+
+test('the diagram sits between the headline and the introduction', () => {
+	const at = [html.indexOf('</h1>'), html.indexOf(figure), html.indexOf('See my work'), html.indexOf('id="work"')];
+	assert.ok(figure);
+	assert.deepEqual([...at].sort((a, b) => a - b), at);
+});
+
+test('both drawings carry every stage, lane, label and year', () => {
+	for (const name of ['wide', 'tall']) {
+		const text = words(drawing(name));
+		for (const stage of stages) for (const line of [...stage.lines, stage.year]) assert.ok(text.includes(line), `${name}: ${line}`);
+		for (const lane of lanes) {
+			assert.ok(text.includes(lane.name), `${name}: ${lane.name}`);
+			for (const label of lane.labels ?? []) {
+				const shown = name === 'tall' ? (label.short ?? label.text) : label.text;
+				assert.ok(text.includes(shown), `${name}: ${shown}`);
+			}
+		}
+	}
+	for (const lane of lanes.filter((l) => l.cause)) assert.ok(words(figure).includes(lane.cause.text), lane.cause.text);
+});
+
+test('the stage boxes are all the same width', () => {
+	const box = /class="bus[^"]*"[^>]* d="M([\d.]+) [\d.]+L[\d.]+ [\d.]+H[\d.]+L([\d.]+) /g;
+	const widths = [...drawing('wide').matchAll(box)].map((m) => m[2] - m[1]);
+	assert.equal(widths.length, stages.length);
+	// The last box stops a little short, so its outline stays inside the drawing.
+	assert.ok(Math.max(...widths) - Math.min(...widths) <= 2, widths.join(' '));
+});
+
+test('each stage has a button in each drawing that opens its own panel', () => {
+	assert.equal(panels.length, stages.length);
+	for (const [i, stage] of stages.entries()) {
+		const buttons = [...figure.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)].filter((m) => m[1].includes(`data-stage="${i}"`));
+		assert.equal(buttons.length, 2, stage.name);
+		for (const [, attributes, label] of buttons) {
+			assert.match(attributes, /type="button"/);
+			assert.match(attributes, /aria-expanded="false"/);
+			assert.match(attributes, new RegExp(`aria-controls="stage-${i}"`));
+			// The name a screen reader says starts with the words on the drawing.
+			assert.ok(words(label).trim().startsWith(stage.lines.join(' ')), stage.name);
+		}
+		assert.match(panels[i][0], new RegExp(`id="stage-${i}"`));
+		assert.match(panels[i][0].split('>')[0], / hidden/, 'panels start closed');
+		const text = words(panels[i][2]);
+		for (const line of [stage.name, stage.year, ...stage.story, ...(stage.points ?? []), ...(stage.close ?? [])]) assert.ok(text.includes(line), line);
+	}
+});
+
+test('the UnitedHealth Group panel lists the same results as the section below it', () => {
+	const panel = panels[stages.findIndex((s) => s.name === 'UnitedHealth Group')][2];
+	for (const item of work) assert.ok(words(panel).includes(item.outcome), item.outcome);
+	assert.match(panel, /href="#work"/);
+});
+
+test('the diagram can be read without the drawing and without the script', () => {
+	for (const name of ['wide', 'tall']) assert.match(drawing(name), /aria-hidden="true"/);
+	for (const lane of lanes) assert.ok(words(figure).includes(lane.words), lane.words);
+	assert.match(html, /<noscript>\s*<style>[^<]*\[data-panel\]\[hidden\][^<]*display:\s*block/);
+});
