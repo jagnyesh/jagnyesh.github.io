@@ -20,6 +20,9 @@ const hasPosts = (await getPublishedPosts()).length > 0;
 	</nav>
 </header>
 <style>
+	header {
+		background: var(--panel, none);
+	}
 	nav {
 		display: flex;
 		flex-wrap: wrap;

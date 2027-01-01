@@ -133,3 +133,46 @@ test('the diagram can be read without the drawing and without the script', () =>
 	for (const lane of lanes) assert.ok(words(figure).includes(lane.words), lane.words);
 	assert.match(html, /<noscript>\s*<style>[^<]*\[data-panel\]\[hidden\][^<]*display:\s*block/);
 });
+
+test('every stage has a lit copy in both drawings, cut to its own place', () => {
+	const near = (got, want, what) => assert.ok(Math.abs(got - want) < 3, `${what}: ${got} is not ${want}`);
+	const boxes = [...drawing('wide').matchAll(/class="bus[^"]*"[^>]* d="M([\d.]+) /g)].map((m) => Number(m[1]));
+	const rows = [...drawing('tall').matchAll(/<line class="tick"[^>]* y1="([\d.]+)"/g)].map((m) => Number(m[1]));
+	for (const [name, prop, places] of [['wide', 'x', boxes], ['tall', 'y', rows]]) {
+		const art = drawing(name);
+		for (const i of stages.keys()) {
+			const cut = art.match(new RegExp(`<clipPath id="${name}-${i}"[^>]*>\\s*<rect([^>]*)>`))?.[1] ?? '';
+			near(Number(cut.match(new RegExp(` ${prop}="([-\\d.]+)"`))?.[1]), places[i], `${name} ${i}`);
+			const lit = art.match(new RegExp(`<g[^>]*data-lit="${i}"[^>]*>[\\s\\S]*?</g>`))?.[0] ?? '';
+			assert.match(lit, new RegExp(`<use[^>]*clip-path="url\\(#${name}-${i}\\)"`), `${name} ${i}`);
+			for (const [, id] of lit.matchAll(/href="#([^"]+)"/g)) assert.ok(art.includes(`id="${id}"`), `${name} ${i}: ${id}`);
+		}
+	}
+});
+
+test('what turned a lane on lights up with the stage it points at', () => {
+	for (const lane of lanes.filter((l) => l.cause)) {
+		const lit = drawing('wide').match(new RegExp(`<g[^>]*data-lit="${Math.floor(lane.cause.at)}"[^>]*>[\\s\\S]*?</g>`))?.[0] ?? '';
+		const id = lit.match(/href="#(wide-cause-[^"]+)"/)?.[1];
+		assert.ok(id, lane.cause.text);
+		const from = drawing('wide').indexOf(`id="${id}"`);
+		assert.ok(drawing('wide').slice(from, from + 600).includes(lane.cause.text), lane.cause.text);
+	}
+});
+
+test('the lane names stay dark while the rest steps back', () => {
+	for (const name of ['wide', 'tall']) {
+		const names = drawing(name).match(/<g[^>]*data-names[^>]*>([\s\S]*?)<\/g>/)?.[1] ?? '';
+		assert.deepEqual([...names.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].trim()), lanes.map((l) => l.name));
+	}
+});
+
+test('the diagram moves only for people who have not asked for less motion', () => {
+	const css = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => readFileSync(`dist${m[1]}`, 'utf8')).join('\n')
+		+ [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+	const block = /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g;
+	const allowed = (css.match(block) ?? []).join('\n');
+	const moves = (text) => (text.match(/animation:[^;}]*(?:flow|draw|settle)/g) ?? []).length;
+	assert.ok(moves(allowed) >= 3, 'the signal runs, and the lines draw themselves');
+	assert.equal(moves(css.replace(block, '')), 0);
+});
