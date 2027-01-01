@@ -74,6 +74,8 @@ test('each stage has a button in each drawing that opens its own panel', () => {
 		for (const [, attributes, label] of buttons) {
 			assert.match(attributes, /type="button"/);
 			assert.match(attributes, /aria-expanded="false"/);
+			// A button does not stretch between top and bottom, so it needs a height to cover its stage.
+			assert.match(attributes, /style="[^"]*height:\s*[\d.]+%/);
 			assert.match(attributes, new RegExp(`aria-controls="stage-${i}"`));
 			// The name a screen reader says starts with the words on the drawing.
 			assert.ok(words(label).trim().startsWith(stage.lines.join(' ')), stage.name);

@@ -33,7 +33,8 @@ Set `featured: true` to put the post in the **Start here** list on the home page
 
 ## Edit the other pages
 
-- `src/data/work.ts` holds the work at the top of the home page. Every figure in it comes from the résumé.
+- `src/data/path.ts` holds the career diagram on the home page: the stages, the lanes, and what each stage says when it is picked.
+- `src/data/work.ts` holds the results from UnitedHealth Group on the home page. Every figure in it comes from the résumé.
 - `src/data/projects.ts` holds the projects on the home page and the projects page.
 - `src/data/resume.ts` holds the résumé. It is transcribed from the résumé document, without the phone number. Change both when either one changes.
 - `src/consts.ts` holds the site title, the description, and the contact links.
@@ -51,7 +52,8 @@ The deploy workflow runs the first three on every push and pull request. A failu
 
 ## The look
 
-- **Color:** dark ink on white with one strong blue, for what came of the work, the main button and the page you are on. It is the same day and night; there is no dark mode. The pale blue marks the patient, the entry on show and a link under the pointer. The red marks a condition in the patient's record and nothing else.
+- **Career diagram:** the home page opens with my work drawn as a timing diagram, the way a microprocessor course draws signals. Each box is a stage, and each line is high while that work was on. `src/lib/timing.ts` holds the sums and `src/components/CareerDiagram.astro` draws it twice, lying down for wide screens and standing up for phones. The menu is drawn the same way: high around the page you are on.
+- **Color:** dark ink on white with one strong blue, for the lines of the diagram, what came of the work, the main button and the menu. It is the same day and night; there is no dark mode. The pale blue marks work that was on, the patient, the entry on show, the page you are on and a link under the pointer. The red marks a condition in the patient's record and nothing else.
 - **Type:** [Anek Latin](https://github.com/EkType/Anek), by Ek Type in Mumbai, under the SIL Open Font License in `src/assets/fonts/OFL.txt`. Code and FHIR JSON use IBM Plex Mono.
 - **Layout:** one row, `.split` in `src/styles/global.css`, with what a thing is on the left and what there is to say about it on the right.
 - **Results:** in words. The projects are prototypes on synthetic data, so the site gives no scores for them.

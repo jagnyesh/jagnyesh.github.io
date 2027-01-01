@@ -1,4 +1,5 @@
 ---
+import CareerDiagram from '../components/CareerDiagram.astro';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { EMAIL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
@@ -15,6 +16,7 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<div class="hero">
 		<h1>I take health data products from concept to launch</h1>
+		<CareerDiagram />
 		<p class="lede">
 			I'm Jagnyesh Patra. Agile product work at UnitedHealth Group shaped how I build: talk to the people who will use
 			it, write the stories, ship, and measure. I now work at Tufts Medicine, and I write the code too.
@@ -92,11 +94,14 @@ const recent = posts.filter((post) => !featured.includes(post)).slice(0, 6);
 	.hero {
 		display: grid;
 		gap: 1.75rem;
-		max-width: 56rem;
 		padding: clamp(1rem, 5vw, 4rem) 0 1rem;
 	}
 	.hero > * {
+		min-width: 0;
 		margin: 0;
+	}
+	.hero h1 {
+		max-width: 56rem;
 	}
 	.lede {
 		max-width: var(--narrow);

@@ -1,19 +1,20 @@
 :root {
-	/* Dark ink on white and one strong blue, for what came of the work, the main button and the page you are on. The pale
-	   blue marks the patient, the entry on show and a link under the pointer. The red marks one thing, a condition in the patient's record. */
+	/* Dark ink on white and one strong blue, for the lines of the career diagram, what came of the work, the main button and
+	   the menu. The pale blue marks work that was on, the patient, the entry on show, the page you are on and a link
+	   under the pointer. The red marks one thing, a condition in the patient's record. */
 	--bg: #ffffff;
-	--text: #14213a;
-	--secondary: #3b4a63;
-	--muted: #5b687e;
-	--mark: #dce8f7;
-	--on-mark: #14213a;
-	--alert-mark: #c8102e;
+	--text: #111d3a;
+	--secondary: #3a4866;
+	--muted: #5a6783;
+	--mark: #d5e2ff;
+	--on-mark: #111d3a;
+	--alert-mark: #d0112b;
 	/* The person's skin, in a deeper tone of the field she stands on. */
-	--figure: #7d9cc6;
+	--figure: #7f97cf;
 	--surface: var(--bg);
 	--raised: color-mix(in srgb, var(--text) 6%, transparent);
 	--border: color-mix(in srgb, var(--text) 25%, transparent);
-	--accent: #0b4a99;
+	--accent: #1546c8;
 
 	/* Field colors for MappingFigure, which no page uses at the moment. */
 	--field-1: #0e6b6b;

@@ -1,0 +1,414 @@
+---
+// J's career as a timing diagram: a stage in each box, and a line for each kind of work that is high while it was on.
+// It is drawn twice, lying down for wide screens and standing up for phones, and only one of the two is shown.
+import { lanes, stages } from '../data/path';
+import { work } from '../data/work';
+import { at, edges, joins, signal } from '../lib/timing';
+
+const count = stages.length;
+const SLOPE = 9;
+
+// Wide: time runs across. Lanes are 54 apart, and a line rises 28.
+const W = 1154;
+const X = edges(97, 151, count);
+const boxTop = 34;
+const boxBottom = 102;
+const wideLanes = lanes.map((lane, j) => {
+	const low = 164 + j * 54;
+	return { ...lane, low, high: low - 28, ...signal(lane.on, { marks: X, low, high: low - 28, slope: SLOPE, trim: 2 }) };
+});
+const H = wideLanes.at(-1)!.low + 12;
+const boxes = stages.map((stage, i) => {
+	const left = X[i]!;
+	const right = X[i + 1]! - (i === count - 1 ? 2 : 0);
+	const middle = (boxTop + boxBottom) / 2;
+	return {
+		...stage,
+		left,
+		center: (left + right) / 2,
+		first: middle + 5 - ((stage.lines.length - 1) / 2) * 18,
+		outline: `M${left} ${middle}L${left + SLOPE} ${boxTop}H${right - SLOPE}L${right} ${middle}L${right - SLOPE} ${boxBottom}H${left + SLOPE}Z`,
+	};
+});
+
+// Tall: time runs down. Lanes are 45 apart, beside the names of the stages.
+const TW = 350;
+const ROW = 96;
+const TALL_SLOPE = 6;
+const Y = edges(34, ROW, count);
+const TH = Y.at(-1)! + 2;
+const tallLanes = lanes.map((lane, j) => {
+	const low = 132 + j * 45;
+	return {
+		...lane,
+		low,
+		high: low + 28,
+		...signal(lane.on, { marks: Y, low, high: low + 28, slope: TALL_SLOPE, standing: true }),
+	};
+});
+
+// On a phone the arrows are numbered, and the words sit in a list under the drawing.
+const causes = lanes.flatMap((lane) => lane.cause ?? []).sort((a, b) => a.at - b.at);
+const percent = (part: number, whole: number) => `${((part / whole) * 100).toFixed(3)}%`;
+const keys = {
+	wide: stages.map((_, i) => `left:${percent(X[i]!, W)};width:${percent(151, W)};top:${percent(boxTop, H)};height:${percent(H - boxTop, H)}`),
+	tall: stages.map((_, i) => `top:${percent(Y[i]!, TH)};height:${percent(ROW, TH)};left:-2%;width:104%`),
+};
+---
+
+<figure class="path" data-path>
+	<div class="art wide">
+		<div class="plate">
+			<svg data-drawing="wide" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+				{X.map((x, i) => <line class="tick" x1={x - (i === count ? 1 : 0)} y1={boxTop} x2={x - (i === count ? 1 : 0)} y2={H - 4} />)}
+				{
+					boxes.map((box, i) => (
+						<>
+							<text class="year" x={box.left} y="20" text-anchor={i === 0 ? 'start' : 'middle'}>
+								{box.year}
+							</text>
+							<path class="bus" d={box.outline} />
+							{box.lines.map((line, k) => (
+								<text class="stage" x={box.center} y={box.first + k * 18} text-anchor="middle">
+									{line}
+								</text>
+							))}
+						</>
+					))
+				}
+				<text class="year" x={W - 2} y="20" text-anchor="end">Now</text>
+				{
+					wideLanes.map((lane) => (
+						<>
+							<text class="lane" x="0" y={lane.low - 6}>
+								{lane.name}
+							</text>
+							<path class="high" d={lane.fill} />
+							<path class="trace" d={lane.line} />
+							{joins(lane.labels).map((place) => (
+								<line class="join" x1={at(X, place)} y1={lane.low} x2={at(X, place) + SLOPE} y2={lane.high} />
+							))}
+							{lane.labels?.map((label) => (
+								<text class="label" x={(at(X, label.from) + at(X, label.to) + (label.from ? SLOPE : 0)) / 2} y={lane.low - 9} text-anchor="middle">
+									{label.text}
+								</text>
+							))}
+							{lane.cause && (
+								<g transform={`translate(${at(X, lane.cause.at)} ${lane.low})`}>
+									<text class="cause" x="-40" y="-13" text-anchor="end">
+										{lane.cause.text}
+									</text>
+									<path class="arrow" d="M-34 -18Q-18 -30 -4 -17" />
+									<path class="tip" d="M3 -11L-8.5 -14L-1 -21.5Z" />
+								</g>
+							)}
+						</>
+					))
+				}
+			</svg>
+			{
+				stages.map((stage, i) => (
+					<button type="button" data-stage={i} aria-expanded="false" aria-controls={`stage-${i}`} style={keys.wide[i]}>
+						<span class="sr-only">
+							{stage.lines.join(' ')}, from {stage.year}
+						</span>
+					</button>
+				))
+			}
+		</div>
+	</div>
+	<div class="art tall">
+		<div class="plate">
+			<svg data-drawing="tall" viewBox={`0 0 ${TW} ${TH}`} aria-hidden="true" focusable="false">
+				{Y.map((y) => <line class="tick" x1="0" y1={y} x2={TW} y2={y} />)}
+				{
+					stages.map((stage, i) => (
+						<>
+							<text class="year" x="0" y={Y[i]! + 15}>
+								{stage.year}
+							</text>
+							{stage.lines.map((line, k) => (
+								<text class="stage" x="0" y={Y[i]! + 31 + k * 15.5}>
+									{line}
+								</text>
+							))}
+						</>
+					))
+				}
+				{
+					tallLanes.map((lane) => (
+						<>
+							<text class="lane" x={lane.low + 14} y="18" text-anchor="middle">
+								{lane.name}
+							</text>
+							<path class="high" d={lane.fill} />
+							<path class="trace" d={lane.line} />
+							{joins(lane.labels).map((place) => (
+								<line class="join" x1={lane.low} y1={at(Y, place)} x2={lane.high} y2={at(Y, place) + TALL_SLOPE} />
+							))}
+							{lane.labels?.map((label) => {
+								const y = (at(Y, label.from) + at(Y, label.to) + (label.from ? TALL_SLOPE : 0)) / 2;
+								return (
+									<text class="label" transform={`translate(${lane.low + 18.5} ${y}) rotate(-90)`} text-anchor="middle">
+										{label.short ?? label.text}
+									</text>
+								);
+							})}
+							{lane.cause && (
+								<g transform={`translate(${lane.low + 16} ${at(Y, lane.cause.at)})`}>
+									<circle class="tip" cy="-26" r="8.5" />
+									<text class="number" y="-21.8" text-anchor="middle">
+										{causes.indexOf(lane.cause) + 1}
+									</text>
+									<path class="arrow" d="M0 -17V-8" />
+									<path class="tip" d="M0 0L-4.5 -9H4.5Z" />
+								</g>
+							)}
+						</>
+					))
+				}
+			</svg>
+			{
+				stages.map((stage, i) => (
+					<button type="button" data-stage={i} aria-expanded="false" aria-controls={`stage-${i}`} style={keys.tall[i]}>
+						<span class="sr-only">
+							{stage.lines.join(' ')}, from {stage.year}
+						</span>
+					</button>
+				))
+			}
+		</div>
+		<ol class="causes" aria-hidden="true">
+			{causes.map((cause) => <li>{cause.text}.</li>)}
+		</ol>
+	</div>
+	<figcaption>
+		My work as a timing diagram. A line is high while that work was on.{' '}
+		<span class="how">Pick a stage to read about it.</span>{' '}
+		<span class="sr-only">{lanes.map((lane) => `${lane.words}${lane.cause ? ` ${lane.cause.text}.` : ''}`).join(' ')}</span>
+	</figcaption>
+	<div class="panels">
+		{
+			stages.map((stage, i) => (
+				<div id={`stage-${i}`} data-panel={i} hidden>
+					<p class="name">
+						{stage.name}
+						<span>{stage.year}</span>
+					</p>
+					{stage.story.map((text) => (
+						<p>{text}</p>
+					))}
+					{stage.points && (
+						<ul>
+							{stage.points.map((text) => (
+								<li>{text}</li>
+							))}
+						</ul>
+					)}
+					{stage.name === 'UnitedHealth Group' && (
+						<>
+							<p>What my teams delivered:</p>
+							<ul>
+								{work.map((item) => (
+									<li>{item.outcome}</li>
+								))}
+							</ul>
+							<p>
+								<a href="#work">How each one happened</a>
+							</p>
+						</>
+					)}
+					{stage.close?.map((text) => (
+						<p>{text}</p>
+					))}
+					{stage.link && (
+						<p>
+							<a href={stage.link.url}>{stage.link.text}</a>
+						</p>
+					)}
+				</div>
+			))
+		}
+	</div>
+</figure>
+
+<noscript>
+	<style is:inline>
+		[data-panel][hidden] { display: block !important; }
+		[data-stage], [data-path] .how { display: none !important; }
+	</style>
+</noscript>
+
+<script>
+	for (const path of document.querySelectorAll<HTMLElement>('[data-path]')) {
+		const buttons = [...path.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+		const panels = [...path.querySelectorAll<HTMLElement>('[data-panel]')];
+		for (const button of buttons) {
+			button.addEventListener('click', () => {
+				// A second press on the open stage closes it. Each drawing has its own button for a stage, so both follow.
+				const open = button.getAttribute('aria-expanded') === 'true' ? undefined : button.dataset.stage;
+				for (const other of buttons) other.setAttribute('aria-expanded', String(other.dataset.stage === open));
+				for (const panel of panels) {
+					panel.hidden = panel.dataset.panel !== open;
+					if (!panel.hidden) {
+						const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+						panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+					}
+				}
+			});
+		}
+	}
+</script>
+
+<style>
+	figure {
+		margin: 0;
+	}
+	.plate {
+		position: relative;
+	}
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+	@media (max-width: 51.99rem) {
+		.wide {
+			display: none;
+		}
+	}
+	@media (min-width: 52rem) {
+		.tall {
+			display: none;
+		}
+	}
+
+	text {
+		fill: var(--text);
+		font-family: var(--font-sans);
+	}
+	.year {
+		fill: var(--muted);
+		font-size: 14px;
+	}
+	.stage {
+		font-size: 14.5px;
+	}
+	.lane {
+		font-size: 17px;
+		font-weight: 700;
+	}
+	.label {
+		font-size: 14px;
+		font-weight: 600;
+	}
+	.cause {
+		font-size: 15px;
+	}
+	.tall .year {
+		font-size: 12.5px;
+	}
+	.tall .stage {
+		font-size: 13.5px;
+		font-stretch: 85%;
+	}
+	.tall .lane {
+		font-size: 12.5px;
+		font-stretch: 75%;
+	}
+	.tall .label {
+		font-size: 12.5px;
+	}
+	.number {
+		fill: var(--bg);
+		font-size: 12px;
+		font-weight: 700;
+	}
+	.tick {
+		stroke: var(--border);
+		stroke-dasharray: 2 4;
+	}
+	.bus {
+		fill: var(--bg);
+		stroke: var(--text);
+		stroke-width: 1.5;
+	}
+	.high {
+		fill: var(--mark);
+	}
+	.trace {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 3;
+		stroke-linejoin: round;
+	}
+	.join {
+		stroke: var(--accent);
+		stroke-width: 2;
+	}
+	.arrow {
+		fill: none;
+		stroke: var(--text);
+		stroke-width: 1.5;
+	}
+	.tip {
+		fill: var(--text);
+	}
+
+	/* A button lies over each stage, so the whole column or row can be pressed. */
+	button {
+		position: absolute;
+		margin: 0;
+		padding: 0;
+		background: none;
+		border: 0;
+		border-radius: var(--radius);
+		cursor: pointer;
+	}
+	button:hover {
+		background: color-mix(in srgb, var(--accent) 6%, transparent);
+	}
+	button[aria-expanded='true'] {
+		background: color-mix(in srgb, var(--accent) 10%, transparent);
+		box-shadow: inset 0 0 0 2px var(--accent);
+	}
+
+	.causes {
+		margin: 0.75rem 0 0;
+		padding-left: 1.25rem;
+		font-size: 0.9375rem;
+	}
+	figcaption {
+		max-width: 46rem;
+		margin-top: 0.75rem;
+		color: var(--secondary);
+	}
+	.panels > div {
+		max-width: var(--narrow);
+		margin-top: 1.25rem;
+		scroll-margin-bottom: 1rem;
+	}
+	.panels p,
+	.panels ul {
+		margin-bottom: 0.5rem;
+	}
+	.panels ul {
+		padding-left: 1.25rem;
+	}
+	.name {
+		font-size: 1.25rem;
+		font-weight: 650;
+	}
+	.name span {
+		display: block;
+		color: var(--muted);
+		font-size: 1rem;
+		font-weight: 400;
+	}
+	@media print {
+		button {
+			display: none;
+		}
+	}
+</style>

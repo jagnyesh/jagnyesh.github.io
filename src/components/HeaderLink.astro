@@ -12,22 +12,26 @@ const isActive = typeof href === 'string' && section !== undefined && href.start
 	<slot />
 </a>
 <style>
+	/* The menu is one more signal line: low along the bottom, and high around the page you are on. */
 	a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		padding: 0 0.375rem;
+		padding: 2px 0.625rem 0;
+		border: solid var(--accent);
+		border-width: 0 0 2px;
 		text-decoration: none;
+	}
+	/* The four links keep to one row on the narrowest phones. */
+	@media (max-width: 22rem) {
+		a {
+			padding-inline: 0.5rem;
+		}
 	}
 	a.active {
+		background: var(--mark);
+		border-width: 2px 2px 0;
+		padding-block: 0 2px;
 		font-weight: 700;
-		text-decoration: underline;
-		text-decoration-color: var(--accent);
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.4em;
-		text-decoration-skip-ink: none;
-	}
-	a.active:hover {
-		text-decoration: none;
 	}
 </style>
