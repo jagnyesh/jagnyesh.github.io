@@ -1,4 +1,4 @@
-// Draws the person in the home page's life figure. The server renders the final frame with it, and the browser
+// Draws the person in the projects page's life figure. The server renders the final frame with it, and the browser
 // redraws every frame of the animation with it, so both always agree on the shape.
 // Height comes from the record's Body Height observations. Proportions follow the usual growth ratios: a newborn's
 // head is about a quarter of its length, an adult's about an eighth.
@@ -24,11 +24,13 @@ export const yOf = (cm: number) => GROUND - cm * S;
 // above it, so no empty headroom pushes the figure down.
 export const RULER_TOP = 180;
 export const VIEW_TOP = 44;
+// The ground line starts here, and so does the view box.
+export const VIEW_LEFT = CX - 44;
 export const RULER_LABELS = [50, 100, 150, RULER_TOP];
 /** True when the height label at the top of the head would sit on this ruler number. */
 export const covers = (cm: number, top: number) => Math.abs(yOf(cm) - top) < 9;
-/** Width of the height label's box. The label is 8px IBM Plex Mono, whose characters are 0.6em wide. */
-export const labelWidth = (text: string) => Math.round(text.length * 4.8 + 7);
+/** Width of the height label's box. The label is 9px Anek Latin, whose characters average 0.45em. */
+export const labelWidth = (text: string) => Math.round(text.length * 4.1 + 7);
 
 export function table(t: number, points: Table) {
 	if (t <= points[0][0]) return points[0][1];
@@ -75,7 +77,6 @@ export interface Shape {
 	legR: Rect;
 	shoeL: Ellipse;
 	shoeR: Ellipse;
-	shadow: Ellipse;
 	swaddle: Rect;
 	fold: string;
 	/** 1 while the newborn is swaddled, fading to 0 as the toddler stands. */
@@ -173,7 +174,6 @@ export function figure(age: number, cm: number, bmi: number | null): Shape {
 	const fold = `M${n(CX - swW / 2)} ${n(swY + swH * 0.52)}Q${n(CX)} ${n(swY + swH * 0.36)} ${n(CX + swW / 2)} ${n(swY + swH * 0.24)}`;
 
 	const infant = clamp((1.15 - age) / 0.25, 0, 1);
-	const spread = Math.max(sw * 1.25, infant * swW * 0.6);
 
 	return {
 		top,
@@ -189,7 +189,6 @@ export function figure(age: number, cm: number, bmi: number | null): Shape {
 		legR,
 		shoeL: shoe(-1),
 		shoeR: shoe(1),
-		shadow: { cx: CX, cy: GROUND, rx: n(spread), ry: 2.2 },
 		swaddle,
 		fold,
 		infant,

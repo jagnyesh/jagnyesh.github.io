@@ -4,47 +4,29 @@ import FormattedDate from './FormattedDate.astro';
 
 interface Props {
 	post: Post;
+	// The posts page lists posts straight under its h1; the home page nests them under an h2.
+	heading?: 'h2' | 'h3';
 }
 
-const { post } = Astro.props;
+const { post, heading: Heading = 'h3' } = Astro.props;
 ---
 
-<li class="card">
-	<h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
-	<p class="meta"><FormattedDate date={post.data.pubDate} /><span>{readingMinutes(post)} min read</span></p>
+<li class="split post">
+	<div>
+		<Heading class="title"><a href={`/posts/${post.id}/`}>{post.data.title}</a></Heading>
+		<p class="meta"><FormattedDate date={post.data.pubDate} /><span>{readingMinutes(post)} min read</span></p>
+	</div>
 	<p class="description">{post.data.description}</p>
 </li>
 <style>
-	.card {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		padding: 1.25rem;
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		transition: border-color 150ms var(--ease);
+	.split.post + .split.post {
+		margin-top: 2rem;
 	}
-	.card:hover {
-		border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-	}
-	h3 {
-		margin: 0;
-	}
-	h3 a {
-		color: var(--text);
-		text-decoration: none;
-	}
-	/* Make the whole card clickable while keeping one link in the accessibility tree. */
-	h3 a::after {
-		content: '';
-		position: absolute;
-		inset: 0;
+	.title {
+		margin: 0 0 0.25rem;
+		font-size: 1.5rem;
 	}
 	.description {
 		margin: 0;
-		color: var(--secondary);
-		font-size: 0.9375rem;
 	}
 </style>

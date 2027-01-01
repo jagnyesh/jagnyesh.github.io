@@ -3,139 +3,60 @@ import type { Project } from '../data/projects';
 
 interface Props {
 	project: Project;
-	variant?: 'compact' | 'lead' | 'detailed';
+	// The home page gives the finding. The projects page adds how the project works and the whole result.
+	full?: boolean;
 }
 
-const { project, variant = 'compact' } = Astro.props;
-// The projects page lists cards straight under its h1; the home page nests them under an h2.
-const Heading = variant === 'detailed' ? 'h2' : 'h3';
-// Home cards open the project's entry on this site, so readers see the finding before leaving for GitHub.
-const linked = variant !== 'detailed';
-const result = variant === 'compact' ? project.finding : project.result;
+const { project, full = false } = Astro.props;
+// The projects page lists projects straight under its h1; the home page nests them under an h2.
+const Heading = full ? 'h2' : 'h3';
 ---
 
-<li class:list={['card', variant, { linked }]} id={project.name}>
-	<div class="head">
-		<Heading class="name">{linked ? <a href={`/projects/#${project.name}`}>{project.name}</a> : project.name}</Heading>
+<li class="split project" id={project.name}>
+	<div>
+		<Heading class="name">{full ? project.name : <a href={`/projects/#${project.name}`}>{project.name}</a>}</Heading>
 		<p class="question">{project.question}</p>
-		{variant === 'detailed' && project.finding && <p class="finding">{project.finding}</p>}
-	</div>
-	<div class="body">
-		{variant === 'detailed' && <p>{project.summary}</p>}
-		{result && <p class="result">{result}</p>}
 		<p class="meta">
 			<span>{project.language}</span>
 			<a href={project.repo}>Code</a>
 			{project.demos?.map((demo) => <a href={demo.url}>{demo.label}</a>)}
 		</p>
 	</div>
+	<div class="answer">
+		<p class="finding">{project.finding}</p>
+		{full && <p>{project.summary}</p>}
+		{full && <p>{project.result}</p>}
+	</div>
 </li>
 <style>
-	.card {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		padding: 1.25rem;
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		transition: border-color 150ms var(--ease);
-	}
-	.linked:hover {
-		border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+	.split.project {
+		scroll-margin-top: 1.5rem;
 	}
 	.name {
-		margin: 0 0 0.25rem;
-		color: var(--text);
-		font-size: 0.9375rem;
-		font-weight: 600;
-	}
-	.name a {
-		color: inherit;
-		text-decoration: none;
-	}
-	.linked:hover .name a {
-		color: var(--accent);
-		text-decoration: underline;
-	}
-	/* Make the whole card open the project's entry; the Code and demo links sit above this layer. */
-	.name a::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-	}
-	/* The links are tap targets, so each gets a 44px row of its own height. */
-	.meta a {
-		position: relative;
-		z-index: 1;
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
+		margin: 0 0 0.375rem;
+		font-size: 1.5rem;
 	}
 	.question {
 		margin: 0;
 	}
-	.body {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		margin-top: auto;
+	/* The links are tap targets, so each gets a 44px row of its own height. */
+	.meta a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
-	.body p {
+	.answer {
+		display: grid;
+		align-content: start;
+		gap: 1.25rem;
+	}
+	.answer p {
 		margin: 0;
 	}
-	.result,
-	.detailed .body p:not(.meta) {
-		color: var(--secondary);
-		font-size: 0.9375rem;
-	}
-	.lead .question,
-	.detailed .question {
-		font-size: 1.125rem;
-		font-weight: 500;
-		line-height: 1.45;
-	}
-	.lead {
-		padding: 1.5rem;
-	}
-	/* The projects page is one list read top to bottom, so entries are separated by space and a rule, not boxed. */
-	.detailed {
-		padding: 2rem 0;
-		background: none;
-		border: 0;
-		border-top: 1px solid var(--border);
-		border-radius: 0;
-		scroll-margin-top: 1rem;
-	}
-	.detailed .question {
-		font-size: 1.375rem;
-		font-weight: 600;
-		line-height: 1.3;
-		letter-spacing: -0.01em;
-	}
+	/* The answer opens level with the project's name. */
 	.finding {
-		margin: 0.25rem 0 0;
-		color: var(--accent-strong);
-		font-weight: 500;
-	}
-	/* Keep body lines under 80 characters. */
-	.detailed .body p:not(.meta),
-	.detailed .finding {
-		max-width: 62ch;
-	}
-	.detailed .body p:not(.meta) {
-		font-size: 1rem;
-	}
-	@media (min-width: 48rem) {
-		.lead {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			gap: 2rem;
-		}
-		.lead .body {
-			margin-top: 0;
-		}
+		font-size: 1.25rem;
+		font-weight: 600;
+		line-height: 1.35;
 	}
 </style>

@@ -1,53 +1,40 @@
 :root {
-	--bg: #fbfaf7;
-	--surface: #ffffff;
-	--raised: #f3f2ee;
-	--text: #1c1f22;
-	--secondary: #4f565e;
-	--muted: #6b7178;
-	--border: color-mix(in srgb, var(--text) 10%, transparent);
-	--accent: #0e6b6b;
-	--accent-strong: #0a5252;
+	/* Dark ink on white and one strong blue, for the lines of the career diagram, what came of the work, the main button and
+	   the menu. The pale blue marks work that was on, the patient, the entry on show, the page you are on and a link
+	   under the pointer. The red marks one thing, a condition in the patient's record. */
+	--bg: #ffffff;
+	--text: #111d3a;
+	--secondary: #3a4866;
+	--muted: #5a6783;
+	--mark: #d5e2ff;
+	--on-mark: #111d3a;
+	--alert-mark: #d0112b;
+	/* The person's skin, in a deeper tone of the field she stands on. */
+	--figure: #7f97cf;
+	--surface: var(--bg);
+	--raised: color-mix(in srgb, var(--text) 6%, transparent);
+	--border: color-mix(in srgb, var(--text) 25%, transparent);
+	--accent: #1546c8;
 
-	/* Field colors for the HL7 v2 to FHIR figure. Each pair of marks shares one hue. */
+	/* Field colors for MappingFigure, which no page uses at the moment. */
 	--field-1: #0e6b6b;
 	--field-2: #9a5b00;
 	--field-3: #2d5aa8;
 	--field-4: #a83a55;
 	--field-alpha: 13%;
 
-	--font-sans: var(--font-plex-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	/* A condensed cut of the same family sets the page headlines apart from the body text. */
-	--font-display: var(--font-plex-condensed), var(--font-plex-sans), system-ui, sans-serif;
+	--font-sans: var(--font-anek), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	--wide: 72rem;
 	--narrow: 42rem;
-	--gutter: clamp(1rem, 4vw, 2rem);
-	--radius: 12px;
-	--radius-sm: 8px;
+	--gutter: clamp(1.125rem, 4vw, 2rem);
+	--radius: 2px;
+	--radius-sm: 2px;
 	--ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-	color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #101618;
-		--surface: #162024;
-		--raised: #1d292d;
-		--text: #e9e7e2;
-		--secondary: #b3b1ab;
-		--muted: #94928c;
-		--accent: #63c5c5;
-		--accent-strong: #8fd8d8;
-
-		--field-1: #63c5c5;
-		--field-2: #e0a64d;
-		--field-3: #86a9ec;
-		--field-4: #e58aa0;
-		--field-alpha: 22%;
-	}
+	/* White day and night. `only` also stops a browser from darkening the page by itself. */
+	color-scheme: only light;
 }
 
 *,
@@ -65,8 +52,8 @@ body {
 	background: var(--bg);
 	color: var(--text);
 	font-family: var(--font-sans);
-	font-size: 1rem;
-	line-height: 1.625;
+	font-size: 1.0625rem;
+	line-height: 1.55;
 	overflow-wrap: break-word;
 }
 
@@ -74,7 +61,7 @@ main {
 	width: 100%;
 	max-width: var(--wide);
 	margin: 0 auto;
-	padding: 2.5rem var(--gutter) 4rem;
+	padding: 2.5rem var(--gutter) 5rem;
 }
 
 /* Narrow pages keep the reading column but share the header's left edge. */
@@ -86,26 +73,26 @@ h1,
 h2,
 h3,
 h4 {
-	font-weight: 500;
-	line-height: 1.25;
+	font-weight: 650;
+	line-height: 1.2;
 	margin: 0 0 0.5rem;
 }
 
 h1 {
-	font-family: var(--font-display);
-	font-size: 2rem;
-	font-weight: 600;
-	line-height: 1.1;
-	letter-spacing: -0.025em;
+	font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+	font-weight: 650;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
 }
 
 h2 {
-	font-size: 1.375rem;
-	margin-top: 2.5rem;
+	font-size: 1.75rem;
+	margin-top: 3rem;
 }
 
 h3 {
-	font-size: 1.125rem;
+	font-size: 1.25rem;
 }
 
 p,
@@ -119,17 +106,19 @@ strong {
 }
 
 a {
-	color: var(--accent);
-	text-underline-offset: 0.15em;
-	transition: color 150ms var(--ease);
+	color: inherit;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
 }
 
+/* A link under the pointer gets the marker pen. */
 a:hover {
-	color: var(--accent-strong);
+	background: var(--mark);
+	color: var(--on-mark);
 }
 
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--text);
 	outline-offset: 2px;
 }
 
@@ -165,25 +154,9 @@ pre {
 	line-height: 1.5;
 }
 
-/* Shiki writes both themes as CSS variables; pick the one that matches the color scheme. */
-.astro-code,
-.astro-code span {
-	background-color: var(--shiki-light-bg) !important;
-	color: var(--shiki-light) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-	.astro-code,
-	.astro-code span {
-		background-color: var(--shiki-dark-bg) !important;
-		color: var(--shiki-dark) !important;
-	}
-}
-
 blockquote {
 	margin: 0 0 1rem;
-	padding-left: 1rem;
-	border-left: 2px solid var(--border);
+	padding-left: 1.5rem;
 	color: var(--secondary);
 }
 
@@ -204,7 +177,7 @@ td {
 }
 
 th {
-	font-weight: 500;
+	font-weight: 600;
 }
 
 img {
@@ -217,9 +190,8 @@ img {
 }
 
 .lede {
-	font-size: 1.125rem;
-	line-height: 1.6;
-	color: var(--secondary);
+	font-size: 1.25rem;
+	line-height: 1.45;
 }
 
 /* Long-form text reads best near 70 characters a line; the 42rem column gives about 85. */
@@ -231,25 +203,65 @@ main.narrow > .prose {
 	margin-top: 2.25rem;
 }
 
-/* The signature: HL7 v2's field separator between items of a meta line. */
+/* The one page layout: what it is on the left, what there is to say about it on the right. Projects, posts, About and
+   the résumé all use it. */
+.split {
+	display: grid;
+	gap: 0.75rem 4rem;
+}
+
+.split > * {
+	min-width: 0;
+}
+
+.split h2 {
+	margin-top: 0;
+}
+
+.split + .split {
+	margin-top: 4rem;
+}
+
+@media (min-width: 52rem) {
+	.split {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+}
+
+/* A list of rows, each closed off by a rule, so a long list scans like a table. */
+.rows > * {
+	border-top: 1px solid var(--border);
+	padding: 1.75rem 0;
+}
+
+.rows > .split + .split {
+	margin-top: 0;
+}
+
+.rows p {
+	margin-bottom: 0.5rem;
+}
+
+/* Dates, places and links on one line, set apart by space. */
 .meta {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	gap: 0 0.5rem;
+	gap: 0 1.25rem;
 	margin: 0;
 	color: var(--muted);
-	font-size: 0.875rem;
+	font-size: 0.9375rem;
 	font-variant-numeric: tabular-nums;
 }
 
-/* The empty alt text after the slash keeps screen readers from announcing each pipe. */
-.meta > * + *::before {
-	content: '|' / '';
-	/* inline-block stops the parent link's underline from running under the pipe. */
-	display: inline-block;
-	margin-right: 0.5rem;
-	color: color-mix(in srgb, var(--text) 30%, transparent);
+.meta a:not(:hover) {
+	color: var(--text);
+}
+
+.plain-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
 }
 
 .sr-only {
@@ -279,15 +291,6 @@ main.narrow > .prose {
 	top: 0.5rem;
 }
 
-.card-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-	gap: 1rem;
-	list-style: none;
-	margin: 1rem 0 0;
-	padding: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -296,18 +299,13 @@ main.narrow > .prose {
 	}
 }
 
-/* Print in the light palette whatever the screen uses: dark-mode text on white paper prints as faint gray. */
+/* Paper gets darker grays, which print clearly. */
 @media print {
 	:root {
-		color-scheme: light;
 		--bg: #fff;
-		--surface: #fff;
-		--raised: #f3f2ee;
 		--text: #000;
 		--secondary: #333;
 		--muted: #555;
-		--accent: #000;
-		--accent-strong: #000;
 	}
 
 	/* Every size on the site is in rem, so a smaller root scales the whole page down for paper. */
@@ -316,7 +314,20 @@ main.narrow > .prose {
 	}
 
 	body {
+		font-size: 1rem;
 		line-height: 1.4;
+	}
+
+	h1 {
+		font-size: 2rem;
+	}
+
+	h2 {
+		font-size: 1.375rem;
+	}
+
+	h3 {
+		font-size: 1.0625rem;
 	}
 
 	main,
